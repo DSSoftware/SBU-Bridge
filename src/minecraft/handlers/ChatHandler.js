@@ -26,9 +26,19 @@ class StateHandler extends eventHandler {
         this.bot.on('message', (message) => this.onMessage(message));
     }
 
+    stripSystemNotices(text) {
+        const notices = [/^Please be mindful of Discord links in chat/i];
+
+        return text
+            .split('\n')
+            .filter((line) => !notices.some((notice) => notice.test(line.replace(/§./g, '').trim())))
+            .join('\n')
+            .trimEnd();
+    }
+
     async onMessage(event) {
-        const message = event.toString();
-        const colouredMessage = event.toMotd();
+        const message = this.stripSystemNotices(event.toString());
+        const colouredMessage = this.stripSystemNotices(event.toMotd());
 
         if(event?.clickEvent?.value !== undefined){
             console.log(event?.clickEvent?.value);

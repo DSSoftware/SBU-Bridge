@@ -3,19 +3,17 @@ let instance = null;
 
 class Hypixel {
     init(api_key) {
-        console.log(api_key);
-        
         if (!api_key) {
-            throw "Invalid API Key";
+            throw 'Invalid API Key';
         }
 
-        if (instance) {
-            return instance;
+        if (instance === null) {
+            instance = new HypixelAPIReborn.Client(api_key, {
+                cache: true
+            });
         }
 
-        instance = new HypixelAPIReborn.Client(api_key, {
-            cache: true
-        });
+        return instance;
     }
 }
 

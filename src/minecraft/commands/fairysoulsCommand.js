@@ -1,6 +1,7 @@
 const minecraftCommand = require('../../contracts/minecraftCommand.js');
 const { getLatestProfile } = require('../../../API/functions/getLatestProfile.js');
 const { formatUsername } = require('../../contracts/helperFunctions.js');
+const neuMisc = require('../../../API/constants/neuMisc.json');
 
 class FairySoulsCommand extends minecraftCommand {
     constructor(minecraft) {
@@ -25,7 +26,7 @@ class FairySoulsCommand extends minecraftCommand {
             const data = await getLatestProfile(username);
             username = formatUsername(username, data.profileData.game_mode);
 
-            const total = data.profileData.game_mode === 'island' ? 5 : 247;
+            const total = data.profileData.game_mode === 'island' ? 5 : neuMisc.fairySouls.max;
 
             const { fairy_soul } = data.profile;
 

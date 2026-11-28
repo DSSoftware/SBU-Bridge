@@ -1,7 +1,6 @@
 const minecraftCommand = require('../../contracts/minecraftCommand.js');
-const { getNetworth } = require('../../../API/utils/skykings.js');
 const { getLatestProfile } = require('../../../API/functions/getLatestProfile.js');
-const { getMuseum } = require('../../../API/functions/getMuseum.js');
+const { getProfileNetworth } = require('../../../API/stats/networth.js');
 const { getUsername } = require('../../contracts/API/PlayerDBAPI.js');
 const { formatNumber, formatUsername } = require('../../contracts/helperFunctions.js');
 const Logger = require('#root/src/Logger.js');
@@ -12,7 +11,7 @@ class NetWorthCoopCommand extends minecraftCommand {
 
         this.name = 'networthcoop';
         this.aliases = ['nwc'];
-        this.description = 'Networth of the Coop.';
+        this.description = 'Networth of the whole coop on the selected profile.';
         this.options = [
             {
                 name: 'username',
@@ -26,94 +25,48 @@ class NetWorthCoopCommand extends minecraftCommand {
         try {
             username = this.getArgs(message)[0] || username;
 
-            const data = await getLatestProfile(username);
+            const data = await getLatestProfile(username, { museum: true });
+            const realName = (await getUsername(data.uuid)) ?? username;
+            const displayName = formatUsername(realName, data.profileData?.game_mode);
 
-            const displayUsernameRaw = await getUsername(data.uuid);
-            const displayUsername = formatUsername(displayUsernameRaw ?? username, data.profileData?.game_mode);
-            const profileName = data.profileData?.cute_name ?? 'Unknown';
-            const members = Object.entries(data.profileData?.members ?? {}).filter(([, memberProfile]) => {
-                return memberProfile?.profile?.deletion_notice == null;
-            });
+            const memberUuids = Object.entries(data.profileData?.members ?? {})
+                .filter(([, member]) => member?.profile?.deletion_notice == null)
+                .map(([uuid]) => uuid);
 
-            if (members.length === 0) {
-                return this.send(`/${channel} ${displayUsername} has no active coop members on this profile.`);
+            if (memberUuids.length === 0) {
+                return this.send(`/${channel} ${displayName} has no active coop members on this profile.`);
             }
 
-            const coopNetworth = await Promise.all(
-                members.map(async ([memberUuid]) => {
-                    const memberUsername = await getUsername(memberUuid).catch(() => null);
-
-                    const profile = await getNetworth(
-                        {
-                            profiles: data.profiles
-                        },
-                        memberUuid,
-                        {
-                            profileName: data.profileData?.cute_name,
-                            top: 25,
-                            includeBank: true,
-                            includeAllEntries: false
-                        }
-                    );
-
-                    const rawNetworth = profile.totals?.networth ?? 0;
-                    const purse = profile.totals?.purse ?? 0;
-                    const bank = profile.totals?.bank ?? 0;
-                    const coopBank = profile.totals?.coop_bank ?? 0;
-                    const networth = rawNetworth - coopBank;
-
-                    return {
-                        username: memberUsername ?? memberUuid,
-                        networth,
-                        purse,
-                        bank,
-                        coopBank,
-                        label: `${memberUsername ?? memberUuid}: ${formatNumber(networth)}`
-                    };
+            const members = await Promise.all(
+                memberUuids.map(async (uuid) => {
+                    const [nw, name] = await Promise.all([
+                        getProfileNetworth(data.profileData, uuid, {
+                            museumMembers: data.museumData,
+                            includeCoopBank: false
+                        }),
+                        getUsername(uuid).catch(() => null)
+                    ]);
+                    return { name: name ?? uuid, networth: nw.networth, noInventory: nw.noInventory };
                 })
             );
 
-            const coopBank = coopNetworth.find((member) => member.coopBank > 0)?.coopBank ?? 0;
+            const coopBank = data.profileData?.banking?.balance ?? 0;
+            const total = members.reduce((sum, member) => sum + member.networth, 0) + coopBank;
+            const hiddenApi = members.some((member) => member.noInventory) ? ' (some members have API off)' : '';
 
-            const totalCoopNetworth =
-                coopNetworth.reduce((total, member) => {
-                    return total + member.networth;
-                }, 0) + coopBank;
-
-            const coopBankLabel = coopBank > 0 ? formatNumber(coopBank) : 'N/A';
+            members.sort((a, b) => b.networth - a.networth);
 
             this.send(
-                `/${channel} ${displayUsername}'s Total Coop NW: ${formatNumber(totalCoopNetworth)} | Coop Bank: ${coopBankLabel} | ${coopNetworth.map((member) => member.label).join(' | ')}`
+                `/${channel} ${displayName}'s Coop Networth: ${formatNumber(total)} | Coop Bank: ${formatNumber(coopBank)} | Members: ${members.length}${hiddenApi}`
             );
-
-            this.send(`/${channel} ${displayUsername}'s Coop NW | ${coopNetworth.join(' | ')}`);
+            this.send(
+                `/${channel} ${members.map((member) => `${member.name}: ${formatNumber(member.networth)}`).join(' | ')}`
+            );
         } catch (error) {
             Logger.warnMessage(error);
-            this.send(`/${channel} [ERROR] ${error.message ?? error}`);
+            this.send(`/${channel} [ERROR] ${error?.message ?? error}`);
         }
     }
-}
-
-function remapProfileInventory(profile) {
-    profile.coin_purse = profile?.currencies?.coin_purse;
-
-    profile.inv_armor = profile?.inventory?.inv_armor;
-    profile.equipment_contents = profile?.inventory?.equipment_contents;
-    profile.wardrobe_contents = profile?.inventory?.wardrobe_contents;
-    profile.inv_contents = profile?.inventory?.inv_contents;
-    profile.ender_chest_contents = profile?.inventory?.ender_chest_contents;
-    profile.personal_vault_contents = profile?.inventory?.personal_vault_contents;
-
-    profile.backpack_icons = profile?.inventory?.backpack_icons;
-    profile.backpack_contents = profile?.inventory?.backpack_contents;
-
-    profile.talisman_bag = profile?.inventory?.bag_contents?.talisman_bag;
-    profile.fishing_bag = profile?.inventory?.bag_contents?.fishing_bag;
-    profile.potion_bag = profile?.inventory?.bag_contents?.potion_bag;
-    profile.sacks_bag = profile?.inventory?.bag_contents?.sacks_bag;
-
-    profile.candy_inventory_contents = profile?.shared_inventory?.candy_inventory_contents;
-    profile.carnival_mask_inventory_contents = profile?.shared_inventory?.carnival_mask_inventory_contents;
 }
 
 module.exports = NetWorthCoopCommand;

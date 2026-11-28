@@ -1,6 +1,5 @@
 const minecraftCommand = require('../../contracts/minecraftCommand.js');
-const { ProfileNetworthCalculator } = require('skyhelper-networth');
-const { getMuseum } = require('../../../API/functions/getMuseum.js');
+const { getProfileNetworth } = require('../../../API/stats/networth.js');
 const { hypixelRequest } = require('../../../API/utils/scfAPIHandler.js');
 const { getUUID } = require('../../contracts/API/PlayerDBAPI.js');
 const { formatNumber, formatUsername } = require('../../contracts/helperFunctions.js');
@@ -107,55 +106,24 @@ class NetWorthProfileCommand extends minecraftCommand {
 
             const resolvedProfileName = profileData?.cute_name ?? profileName ?? 'Selected';
 
-            const profile = profileData?.members?.[targetUuid];
-            if (profile == null) {
+            if (profileData?.members?.[targetUuid] == null) {
                 return this.send(`/${channel} ${resolvedUsername} is not on that profile.`);
             }
 
-            remapProfileInventory(profile);
+            const nw = await getProfileNetworth(profileData, targetUuid);
 
-            const museumData = await getMuseum(profileData.profile_id, targetUuid).catch(() => {
-                return { museum: null, museumData: null };
-            });
-
-            const personalBank = profileData?.bank_account;
-            const coopBank = profileData?.banking?.balance || 0;
-            const coinsTotal = coopBank + (personalBank || 0);
-
-            const networthManager = new ProfileNetworthCalculator(profile, museumData?.museum, coinsTotal);
-            const networthProfile = await networthManager.getNetworth();
-
-            if (networthProfile.noInventory === true) {
-                return this.send(`/${channel} ${resolvedUsername} has an Inventory API off!`);
+            if (nw.noInventory === true) {
+                return this.send(`/${channel} ${resolvedUsername} has their Inventory API turned off!`);
             }
 
             const displayName = formatUsername(resolvedUsername, profileData?.game_mode);
-            const networth = formatNumber(networthProfile.networth);
-            const unsoulboundNetworth = formatNumber(networthProfile.unsoulboundNetworth);
-            const purse = formatNumber(networthProfile.purse);
-            const museum = museumData?.museum ? formatNumber(networthProfile.types.museum?.total ?? 0) : 'N/A';
-
-            let bankingData = 'N/A';
-            if (Object.entries(profileData?.members ?? {}).length == 1) {
-                if (profileData?.banking?.balance != undefined) {
-                    bankingData = formatNumber(coopBank);
-                }
-            } else {
-                let coopLabel = 'N/A';
-                let personalLabel = 'N/A';
-
-                if (profileData?.banking?.balance != undefined) {
-                    coopLabel = formatNumber(coopBank);
-                }
-                if (personalBank != undefined) {
-                    personalLabel = formatNumber(personalBank);
-                }
-
-                bankingData = `${coopLabel} / ${personalLabel}`;
-            }
+            const coopLabel = nw.coopBank === null ? 'N/A' : formatNumber(nw.coopBank);
+            const bankingData =
+                nw.personalBank === null ? coopLabel : `${coopLabel} / ${formatNumber(nw.personalBank)}`;
+            const museum = nw.museum === null ? 'N/A' : formatNumber(nw.museum);
 
             this.send(
-                `/${channel} ${displayName}'s ${resolvedProfileName} Networth is ${networth} | Unsoulbound Networth: ${unsoulboundNetworth} | Purse: ${purse} | Bank: ${bankingData} | Museum: ${museum}`
+                `/${channel} ${displayName}'s ${resolvedProfileName} Networth is ${formatNumber(nw.networth)} | Unsoulbound Networth: ${formatNumber(nw.unsoulboundNetworth)} | Purse: ${formatNumber(nw.purse)} | Bank: ${bankingData} | Museum: ${museum}`
             );
         } catch (error) {
             Logger.warnMessage(error);
@@ -175,28 +143,6 @@ function normalizeFruitProfile(profileName) {
     }
 
     return FRUIT_PROFILES.find((fruit) => fruit.toLowerCase() === normalized) ?? null;
-}
-
-function remapProfileInventory(profile) {
-    profile.coin_purse = profile?.currencies?.coin_purse;
-
-    profile.inv_armor = profile?.inventory?.inv_armor;
-    profile.equipment_contents = profile?.inventory?.equipment_contents;
-    profile.wardrobe_contents = profile?.inventory?.wardrobe_contents;
-    profile.inv_contents = profile?.inventory?.inv_contents;
-    profile.ender_chest_contents = profile?.inventory?.ender_chest_contents;
-    profile.personal_vault_contents = profile?.inventory?.personal_vault_contents;
-
-    profile.backpack_icons = profile?.inventory?.backpack_icons;
-    profile.backpack_contents = profile?.inventory?.backpack_contents;
-
-    profile.talisman_bag = profile?.inventory?.bag_contents?.talisman_bag;
-    profile.fishing_bag = profile?.inventory?.bag_contents?.fishing_bag;
-    profile.potion_bag = profile?.inventory?.bag_contents?.potion_bag;
-    profile.sacks_bag = profile?.inventory?.bag_contents?.sacks_bag;
-
-    profile.candy_inventory_contents = profile?.shared_inventory?.candy_inventory_contents;
-    profile.carnival_mask_inventory_contents = profile?.shared_inventory?.carnival_mask_inventory_contents;
 }
 
 module.exports = NetWorthProfileCommand;

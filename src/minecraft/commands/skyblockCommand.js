@@ -1,12 +1,14 @@
 const { formatNumber, formatUsername } = require('../../contracts/helperFunctions.js');
 const { getLatestProfile } = require('../../../API/functions/getLatestProfile.js');
 const minecraftCommand = require('../../contracts/minecraftCommand.js');
-const { ProfileNetworthCalculator  } = require('skyhelper-networth');
+const { getProfileNetworth } = require('../../../API/stats/networth.js');
+const { getUsername } = require('../../contracts/API/PlayerDBAPI.js');
 const getTalismans = require('../../../API/stats/talismans.js');
 const getDungeons = require('../../../API/stats/dungeons.js');
 const getSkills = require('../../../API/stats/skills.js');
 const getSlayer = require('../../../API/stats/slayer.js');
-const getWeight = require('../../../API/stats/weight.js');
+
+const COSMETIC_SKILLS = ['runecrafting', 'social'];
 
 class SkyblockCommand extends minecraftCommand {
     constructor(minecraft) {
@@ -29,53 +31,39 @@ class SkyblockCommand extends minecraftCommand {
             username = this.getArgs(message)[0] || username;
 
             const data = await getLatestProfile(username, { museum: true });
-            username = formatUsername(username, data.profileData.game_mode);
+            const realName = (await getUsername(data.uuid)) ?? username;
+            const displayName = formatUsername(realName, data.profileData?.game_mode);
 
-            let personal_bank = data?.v2?.profile?.profile?.bank_account;
-            let coop_bank = data.profileData?.banking?.balance || 0;
-            let coins_total = coop_bank + (personal_bank || 0);
-
-            const networthManager = new ProfileNetworthCalculator(data.profile, data.museum, coins_total);
-
-            const [skills, slayer, networth, weight, dungeons, talismans] = await Promise.all([
+            const [skills, slayer, networth, dungeons, talismans] = await Promise.all([
                 getSkills(data.profile),
                 getSlayer(data.profile),
-                networthManager.getNetworth(),
-                getWeight(data.profile),
+                getProfileNetworth(data.profileData, data.uuid, { museumMembers: data.museumData }),
                 getDungeons(data.profile, data.v2.profile),
                 getTalismans(data.profile)
             ]);
 
-            const senitherWeight = Math.floor(weight?.senither?.total || 0).toLocaleString();
-            const lilyWeight = Math.floor(weight?.lily?.total || 0).toLocaleString();
-            const skillAverage = (
-                Object.keys(skills)
-                    .filter((skill) => !['runecrafting', 'social', 'hunting'].includes(skill))
-                    .map((skill) => skills[skill].level)
-                    .reduce((a, b) => a + b, 0) /
-                (Object.keys(skills).length - 2)
-            ).toFixed(1);
-            const slayerXp = Object.values(slayer)
-                .map((slayerData) => slayerData.xp)
-                .reduce((a, b) => a + b, 0)
-                .toLocaleString();
-            const catacombsLevel = dungeons.catacombs.skill.level;
+            const level = (data.profile.leveling?.experience ?? 0) / 100;
+
+            const countedSkills = Object.keys(skills).filter((skill) => !COSMETIC_SKILLS.includes(skill));
+            const skillAverage =
+                countedSkills.reduce((total, skill) => total + (skills[skill].levelWithProgress ?? 0), 0) /
+                countedSkills.length;
+
+            const slayerXp = Object.values(slayer).reduce((total, slayerData) => total + (slayerData.xp ?? 0), 0);
+
+            const catacombsLevel = dungeons.catacombs.skill.levelWithProgress ?? 0;
+            const classes = Object.values(dungeons.classes);
             const classAverage =
-                Object.values(dungeons.classes)
-                    .map((value) => value.level)
-                    .reduce((a, b) => a + b, 0) / Object.keys(dungeons.classes).length;
-            const networthValue = formatNumber(networth.networth);
-            const talismanCount = talismans?.total ?? 0;
-            const recombobulatedCount = talismans?.recombed ?? 0;
-            const enrichmentCount = talismans?.enriched ?? 0;
+                classes.reduce((total, dungeonClass) => total + (dungeonClass.levelWithProgress ?? 0), 0) /
+                classes.length;
+
+            const networthText = networth.noInventory ? 'API off' : formatNumber(networth.networth);
 
             this.send(
-                `/${channel} ${username}'s Level: ${
-                    data.profile.leveling?.experience ? data.profile.leveling.experience / 100 : 0
-                } | Senither Weight: ${senitherWeight} | Lily Weight: ${lilyWeight} | Skill Average: ${skillAverage} | Slayer: ${slayerXp} | Catacombs: ${catacombsLevel} | Class Average: ${classAverage} | Networth: ${networthValue} | Accessories: ${talismanCount} | Recombobulated: ${recombobulatedCount} | Enriched: ${enrichmentCount}`
+                `/${channel} ${displayName}'s Level: ${level.toFixed(2)} | Skill Average: ${skillAverage.toFixed(2)} | Slayer: ${formatNumber(slayerXp)} | Catacombs: ${catacombsLevel.toFixed(2)} | Class Average: ${classAverage.toFixed(2)} | Networth: ${networthText} | Accessories: ${talismans?.total ?? 0} | Recombobulated: ${talismans?.recombed ?? 0} | Enriched: ${talismans?.enriched ?? 0}`
             );
         } catch (error) {
-            this.send(`/${channel} [ERROR] ${error}`);
+            this.send(`/${channel} [ERROR] ${error?.message ?? error}`);
         }
     }
 }
