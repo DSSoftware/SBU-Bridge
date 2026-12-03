@@ -70,7 +70,8 @@
     },
     "pnpm": {
         "ignoredBuiltDependencies": [
-            "canvas"
+            "canvas",
+            "es5-ext"
         ],
         "onlyBuiltDependencies": [
             "canvas"
