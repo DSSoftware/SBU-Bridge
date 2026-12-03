@@ -1,8 +1,13 @@
-const data = require('./bestiary.json');
+const { getBestiaryData } = require('../functions/neuData.js');
 
 module.exports = {
-    BESTIARY_CATEGORIES: data.categories,
-    BESTIARY_BRACKETS: data.brackets,
-    BESTIARY_BRACKET_SETS: data.bracketSets,
-    BESTIARY_UPDATED: data.updated
+    get BESTIARY_CATEGORIES() {
+        return getBestiaryData().categories;
+    },
+    get BESTIARY_BRACKETS() {
+        return getBestiaryData().brackets;
+    },
+    get BESTIARY_BRACKET_SETS() {
+        return getBestiaryData().bracketSets;
+    }
 };

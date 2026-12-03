@@ -1,7 +1,7 @@
 const minecraftCommand = require('../../contracts/minecraftCommand.js');
 const { formatNumber, formatUsername } = require('../../contracts/helperFunctions.js');
 const { getLatestProfile } = require('../../../API/functions/getLatestProfile.js');
-const { gardenVisitors } = require('../../../API/constants/neuMisc.json');
+const { getMiscData } = require('../../../API/functions/neuData.js');
 const Logger = require('#root/src/Logger.js');
 
 const RARITY_ORDER = ['UNCOMMON', 'RARE', 'LEGENDARY', 'MYTHIC', 'SPECIAL'];
@@ -35,6 +35,7 @@ class VisitorCommand extends minecraftCommand {
                 return this.send(`/${channel} ${username} hasn't unlocked the Garden on this profile.`);
             }
 
+            const { gardenVisitors } = getMiscData();
             const completed = commissions.completed ?? {};
             const totalVisitors = Object.keys(gardenVisitors).length;
 

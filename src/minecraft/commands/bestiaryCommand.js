@@ -70,7 +70,7 @@ class BestiaryCommand extends minecraftCommand {
 
             if (bestiary.claimedMilestone !== null && bestiary.claimedMilestone > bestiary.milestone) {
                 Logger.warnMessage(
-                    `Bestiary data may be outdated: ${target} has claimed milestone ${bestiary.claimedMilestone} but we calculate ${bestiary.milestone}. Run scripts/updateNeuData.js.`
+                    `Bestiary data may be outdated: ${target} has claimed milestone ${bestiary.claimedMilestone} but we calculate ${bestiary.milestone}.`
                 );
             }
 

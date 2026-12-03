@@ -1,4 +1,4 @@
-const heartTrees = require('../constants/heartTrees.json');
+const { getHeartTrees } = require('../functions/neuData.js');
 
 const TREES = {
     hotm: {
@@ -41,7 +41,7 @@ function getCurrencies(member, type, slot) {
             const name = id.toLowerCase();
             const available = core[`powder_${name}`] ?? 0;
             const spent = core[slotKey(`powder_spent_${name}`, slot)] ?? 0;
-            return { id, ...heartTrees.hotm.currencies[id], available, spent, total: available + spent };
+            return { id, ...getHeartTrees().hotm.currencies[id], available, spent, total: available + spent };
         });
     }
 
@@ -52,13 +52,13 @@ function getCurrencies(member, type, slot) {
     ].map(([id, key]) => {
         const total = whispers[key]?.total ?? 0;
         const spent = whispers[key]?.[slot]?.spent ?? 0;
-        return { id, ...heartTrees.hotf.currencies[id], available: Math.max(0, total - spent), spent, total };
+        return { id, ...getHeartTrees().hotf.currencies[id], available: Math.max(0, total - spent), spent, total };
     });
 }
 
 function getHeartTree(member, type) {
     const config = TREES[type];
-    const data = heartTrees[type];
+    const data = getHeartTrees()[type];
     const skillTree = member?.skill_tree;
 
     const xp = skillTree?.experience?.[config.key] ?? 0;
