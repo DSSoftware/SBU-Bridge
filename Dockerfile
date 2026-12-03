@@ -11,6 +11,6 @@ RUN git clone https://github.com/DSSoftware/SBU-Bridge.git /app
 
 # Install pnpm and install all dependencies
 RUN npm install -g pnpm \
-    && pnpm install
+    && pnpm install --ignore-scripts
 
 CMD [ "node", "index.js" ]
