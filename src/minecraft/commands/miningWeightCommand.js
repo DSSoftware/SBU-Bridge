@@ -36,9 +36,9 @@ class MiningWeightCommand extends minecraftCommand {
                     return;
                 }
 
-                let rank = res.data.rank;
-                let top = res.data.percentile;
-                let cw = res.data.coleweight;
+                let rank = response.data.rank;
+                let top = response.data.percentile;
+                let cw = response.data.coleweight;
                 
                 this.send(`/${channel} ${username}'s Coleweight: ${cw} Top(%): ${top}% Rank: ${rank}`);
             }
