@@ -1,0 +1,637 @@
+{
+    "source": "https://raw.githubusercontent.com/NotEnoughUpdates/NotEnoughUpdates-REPO/master/constants",
+    "updated": "2026-11-28T00:00:20.646Z",
+    "hotm": {
+        "maxTier": 10,
+        "xp": [
+            0,
+            3000,
+            9000,
+            25000,
+            60000,
+            100000,
+            150000,
+            210000,
+            290000,
+            400000
+        ],
+        "currencies": {
+            "GLACITE": {
+                "colour": "§b",
+                "name": "Glacite Powder"
+            },
+            "GEMSTONE": {
+                "colour": "§d",
+                "name": "Gemstone Powder"
+            },
+            "MITHRIL": {
+                "colour": "§2",
+                "name": "Mithril Powder"
+            }
+        },
+        "perks": {
+            "mining_speed": {
+                "name": "Mining Speed",
+                "maxLevel": 50,
+                "tier": 1,
+                "column": 3,
+                "currency": "MITHRIL"
+            },
+            "mining_speed_boost": {
+                "name": "Mining Speed Boost",
+                "maxLevel": 1,
+                "tier": 2,
+                "column": 1,
+                "currency": "MITHRIL"
+            },
+            "precision_mining": {
+                "name": "Precision Mining",
+                "maxLevel": 1,
+                "tier": 2,
+                "column": 2,
+                "currency": "MITHRIL"
+            },
+            "mining_fortune": {
+                "name": "Mining Fortune",
+                "maxLevel": 50,
+                "tier": 2,
+                "column": 3,
+                "currency": "MITHRIL"
+            },
+            "titanium_insanium": {
+                "name": "Titanium Insanium",
+                "maxLevel": 50,
+                "tier": 2,
+                "column": 4,
+                "currency": "MITHRIL"
+            },
+            "pickobulus": {
+                "name": "Pickobulus",
+                "maxLevel": 1,
+                "tier": 2,
+                "column": 5,
+                "currency": "MITHRIL"
+            },
+            "luck_of_the_cave": {
+                "name": "Luck of the Cave",
+                "maxLevel": 45,
+                "tier": 3,
+                "column": 1,
+                "currency": "MITHRIL"
+            },
+            "efficient_miner": {
+                "name": "Efficient Miner",
+                "maxLevel": 100,
+                "tier": 3,
+                "column": 3,
+                "currency": "MITHRIL"
+            },
+            "quick_forge": {
+                "name": "Quick Forge",
+                "maxLevel": 20,
+                "tier": 3,
+                "column": 5,
+                "currency": "MITHRIL"
+            },
+            "sky_mall": {
+                "name": "Sky Mall",
+                "maxLevel": 1,
+                "tier": 4,
+                "column": 0,
+                "currency": "MITHRIL"
+            },
+            "old_school": {
+                "name": "Old-School",
+                "maxLevel": 20,
+                "tier": 4,
+                "column": 1,
+                "currency": "GEMSTONE"
+            },
+            "professional": {
+                "name": "Professional",
+                "maxLevel": 140,
+                "tier": 4,
+                "column": 2,
+                "currency": "GEMSTONE"
+            },
+            "mole": {
+                "name": "Mole",
+                "maxLevel": 200,
+                "tier": 4,
+                "column": 3,
+                "currency": "GEMSTONE"
+            },
+            "gem_lover": {
+                "name": "Gem Lover",
+                "maxLevel": 20,
+                "tier": 4,
+                "column": 4,
+                "currency": "GEMSTONE"
+            },
+            "seasoned_mineman": {
+                "name": "Seasoned Mineman",
+                "maxLevel": 100,
+                "tier": 4,
+                "column": 5,
+                "currency": "GEMSTONE"
+            },
+            "front_loaded": {
+                "name": "Front Loaded",
+                "maxLevel": 1,
+                "tier": 4,
+                "column": 6,
+                "currency": "GEMSTONE"
+            },
+            "daily_grind": {
+                "name": "Daily Grind",
+                "maxLevel": 1,
+                "tier": 5,
+                "column": 1,
+                "currency": "GLACITE"
+            },
+            "core_of_the_mountain": {
+                "name": "Core of the Mountain",
+                "maxLevel": 10,
+                "tier": 5,
+                "column": 3,
+                "currency": null
+            },
+            "daily_powder": {
+                "name": "Daily Powder",
+                "maxLevel": 1,
+                "tier": 5,
+                "column": 5,
+                "currency": "GEMSTONE"
+            },
+            "anomalous_desire": {
+                "name": "Tunnel Vision",
+                "maxLevel": 1,
+                "tier": 6,
+                "column": 0,
+                "currency": "GEMSTONE"
+            },
+            "blockhead": {
+                "name": "Blockhead",
+                "maxLevel": 20,
+                "tier": 6,
+                "column": 1,
+                "currency": "GEMSTONE"
+            },
+            "subterranean_fisher": {
+                "name": "Subterranean Fisher",
+                "maxLevel": 40,
+                "tier": 6,
+                "column": 2,
+                "currency": "GEMSTONE"
+            },
+            "keep_it_cool": {
+                "name": "Keep It Cool",
+                "maxLevel": 50,
+                "tier": 6,
+                "column": 3,
+                "currency": "GEMSTONE"
+            },
+            "lonesome_miner": {
+                "name": "Lonesome Miner",
+                "maxLevel": 45,
+                "tier": 6,
+                "column": 4,
+                "currency": "GEMSTONE"
+            },
+            "great_explorer": {
+                "name": "Great Explorer",
+                "maxLevel": 20,
+                "tier": 6,
+                "column": 5,
+                "currency": "GEMSTONE"
+            },
+            "maniac_miner": {
+                "name": "Maniac Miner",
+                "maxLevel": 1,
+                "tier": 6,
+                "column": 6,
+                "currency": "GEMSTONE"
+            },
+            "powder_buff": {
+                "name": "Powder Buff",
+                "maxLevel": 50,
+                "tier": 7,
+                "column": 3,
+                "currency": "GEMSTONE"
+            },
+            "speedy_mineman": {
+                "name": "Speedy Mineman",
+                "maxLevel": 50,
+                "tier": 7,
+                "column": 1,
+                "currency": "GEMSTONE"
+            },
+            "fortunate_mineman": {
+                "name": "Fortunate Mineman",
+                "maxLevel": 50,
+                "tier": 7,
+                "column": 5,
+                "currency": "GEMSTONE"
+            },
+            "warm_heart": {
+                "name": "Warm Heart",
+                "maxLevel": 50,
+                "tier": 8,
+                "column": 4,
+                "currency": "GLACITE"
+            },
+            "miners_blessing": {
+                "name": "Miner's Blessing",
+                "maxLevel": 1,
+                "tier": 8,
+                "column": 0,
+                "currency": "GLACITE"
+            },
+            "no_stone_unturned": {
+                "name": "No Stone Unturned",
+                "maxLevel": 50,
+                "tier": 8,
+                "column": 1,
+                "currency": "GLACITE"
+            },
+            "strong_arm": {
+                "name": "Strong Arm",
+                "maxLevel": 100,
+                "tier": 8,
+                "column": 2,
+                "currency": "GLACITE"
+            },
+            "steady_hand": {
+                "name": "Steady Hand",
+                "maxLevel": 100,
+                "tier": 8,
+                "column": 3,
+                "currency": "GLACITE"
+            },
+            "mineshaft_mayhem": {
+                "name": "Mineshaft Mayhem",
+                "maxLevel": 1,
+                "tier": 8,
+                "column": 6,
+                "currency": "GLACITE"
+            },
+            "surveyor": {
+                "name": "Surveyor",
+                "maxLevel": 20,
+                "tier": 8,
+                "column": 5,
+                "currency": "GLACITE"
+            },
+            "metal_head": {
+                "name": "Metal Head",
+                "maxLevel": 20,
+                "tier": 9,
+                "column": 1,
+                "currency": "GLACITE"
+            },
+            "rags_to_riches": {
+                "name": "Rags to Riches",
+                "maxLevel": 50,
+                "tier": 9,
+                "column": 3,
+                "currency": "GLACITE"
+            },
+            "eager_adventurer": {
+                "name": "Eager Adventurer",
+                "maxLevel": 100,
+                "tier": 9,
+                "column": 5,
+                "currency": "GLACITE"
+            },
+            "gemstone_infusion": {
+                "name": "Gemstone Infusion",
+                "maxLevel": 1,
+                "tier": 10,
+                "column": 0,
+                "currency": "GLACITE"
+            },
+            "crystalline": {
+                "name": "Crystalline",
+                "maxLevel": 50,
+                "tier": 10,
+                "column": 1,
+                "currency": "GLACITE"
+            },
+            "gifts_from_the_departed": {
+                "name": "Gifts from the Departed",
+                "maxLevel": 100,
+                "tier": 10,
+                "column": 2,
+                "currency": "GLACITE"
+            },
+            "mining_master": {
+                "name": "Mining Master",
+                "maxLevel": 10,
+                "tier": 10,
+                "column": 3,
+                "currency": "GLACITE"
+            },
+            "dead_mans_chest": {
+                "name": "Dead Man's Chest",
+                "maxLevel": 50,
+                "tier": 10,
+                "column": 4,
+                "currency": "GLACITE"
+            },
+            "vanguard_seeker": {
+                "name": "Vanguard Seeker",
+                "maxLevel": 50,
+                "tier": 10,
+                "column": 5,
+                "currency": "GLACITE"
+            },
+            "sheer_force": {
+                "name": "Sheer Force",
+                "maxLevel": 1,
+                "tier": 10,
+                "column": 6,
+                "currency": "GLACITE"
+            }
+        }
+    },
+    "hotf": {
+        "maxTier": 8,
+        "xp": [
+            0,
+            3000,
+            9000,
+            25000,
+            60000,
+            100000,
+            150000,
+            200000
+        ],
+        "currencies": {
+            "FOREST_WHISPERS": {
+                "colour": "§2",
+                "name": "Forest Whispers"
+            },
+            "DESERT_WHISPERS": {
+                "colour": "§6",
+                "name": "Desert Whispers"
+            }
+        },
+        "perks": {
+            "sweep": {
+                "name": "Sweep",
+                "maxLevel": 50,
+                "tier": 1,
+                "column": 3,
+                "currency": "FOREST_WHISPERS"
+            },
+            "damage_boost": {
+                "name": "Damage Boost",
+                "maxLevel": 1,
+                "tier": 2,
+                "column": 1,
+                "currency": "FOREST_WHISPERS",
+                "ability": true
+            },
+            "luck_of_the_forest": {
+                "name": "Luck of the Forest",
+                "maxLevel": 40,
+                "tier": 2,
+                "column": 2,
+                "currency": "FOREST_WHISPERS"
+            },
+            "foraging_fortune": {
+                "name": "Foraging Fortune",
+                "maxLevel": 50,
+                "tier": 2,
+                "column": 3,
+                "currency": "FOREST_WHISPERS"
+            },
+            "collector": {
+                "name": "Collector",
+                "maxLevel": 50,
+                "tier": 2,
+                "column": 4,
+                "currency": "FOREST_WHISPERS"
+            },
+            "axe_toss": {
+                "name": "Axe Toss",
+                "maxLevel": 1,
+                "tier": 2,
+                "column": 5,
+                "currency": "FOREST_WHISPERS",
+                "ability": true
+            },
+            "deep_waters": {
+                "name": "Deep Waters",
+                "maxLevel": 50,
+                "tier": 3,
+                "column": 1,
+                "currency": "FOREST_WHISPERS"
+            },
+            "hunters_luck": {
+                "name": "Hunters Luck",
+                "maxLevel": 50,
+                "tier": 3,
+                "column": 3,
+                "currency": "FOREST_WHISPERS"
+            },
+            "galateas_might": {
+                "name": "Galatea's Might",
+                "maxLevel": 50,
+                "tier": 3,
+                "column": 5,
+                "currency": "FOREST_WHISPERS"
+            },
+            "lottery": {
+                "name": "Lottery",
+                "maxLevel": 1,
+                "tier": 4,
+                "column": 0,
+                "currency": "DESERT_WHISPERS"
+            },
+            "foraging_madness": {
+                "name": "Foraging Madness",
+                "maxLevel": 1,
+                "tier": 4,
+                "column": 1,
+                "currency": "DESERT_WHISPERS"
+            },
+            "iron_lungs": {
+                "name": "Iron Lungs",
+                "maxLevel": 50,
+                "tier": 4,
+                "column": 2,
+                "currency": "DESERT_WHISPERS"
+            },
+            "250_gifts": {
+                "name": "250 Gifts",
+                "maxLevel": 40,
+                "tier": 4,
+                "column": 3,
+                "currency": "DESERT_WHISPERS"
+            },
+            "daily_wishes": {
+                "name": "Daily Wishes",
+                "maxLevel": 100,
+                "tier": 4,
+                "column": 4,
+                "currency": "DESERT_WHISPERS"
+            },
+            "early_bird": {
+                "name": "Early Bird",
+                "maxLevel": 1,
+                "tier": 4,
+                "column": 5,
+                "currency": "DESERT_WHISPERS"
+            },
+            "precision_cutting": {
+                "name": "Precision Cutting",
+                "maxLevel": 1,
+                "tier": 4,
+                "column": 6,
+                "currency": "DESERT_WHISPERS"
+            },
+            "tree_whisperer": {
+                "name": "Tree Whisperer",
+                "maxLevel": 1,
+                "tier": 5,
+                "column": 1,
+                "currency": "DESERT_WHISPERS"
+            },
+            "center_of_the_forest": {
+                "name": "Center of the Forest",
+                "maxLevel": 5,
+                "tier": 5,
+                "column": 3,
+                "currency": null
+            },
+            "free_trial": {
+                "name": "Free Trial",
+                "maxLevel": 1,
+                "tier": 5,
+                "column": 5,
+                "currency": "DESERT_WHISPERS"
+            },
+            "homing_axe": {
+                "name": "Homing Axe",
+                "maxLevel": 1,
+                "tier": 6,
+                "column": 0,
+                "currency": "DESERT_WHISPERS"
+            },
+            "forest_fisher": {
+                "name": "Forest Fisher",
+                "maxLevel": 40,
+                "tier": 6,
+                "column": 1,
+                "currency": "DESERT_WHISPERS"
+            },
+            "strength_boost": {
+                "name": "Strength Boost",
+                "maxLevel": 50,
+                "tier": 6,
+                "column": 2,
+                "currency": "DESERT_WHISPERS"
+            },
+            "starlyn_supreme": {
+                "name": "Starlyn Supreme",
+                "maxLevel": 100,
+                "tier": 6,
+                "column": 3,
+                "currency": "DESERT_WHISPERS"
+            },
+            "speed_boost": {
+                "name": "Speed Boost",
+                "maxLevel": 50,
+                "tier": 6,
+                "column": 4,
+                "currency": "DESERT_WHISPERS"
+            },
+            "efficient_forager": {
+                "name": "Efficient Forager",
+                "maxLevel": 100,
+                "tier": 6,
+                "column": 5,
+                "currency": "DESERT_WHISPERS"
+            },
+            "maniac_slicer": {
+                "name": "Maniac Slicer",
+                "maxLevel": 1,
+                "tier": 6,
+                "column": 6,
+                "currency": "DESERT_WHISPERS",
+                "ability": true
+            },
+            "half_empty": {
+                "name": "Half Empty",
+                "maxLevel": 25,
+                "tier": 7,
+                "column": 1,
+                "currency": "DESERT_WHISPERS"
+            },
+            "ricochet": {
+                "name": "Ricochet",
+                "maxLevel": 10,
+                "tier": 7,
+                "column": 3,
+                "currency": "DESERT_WHISPERS"
+            },
+            "half_full": {
+                "name": "Half Full",
+                "maxLevel": 25,
+                "tier": 7,
+                "column": 5,
+                "currency": "DESERT_WHISPERS"
+            },
+            "monster_hunter": {
+                "name": "Monster Hunter",
+                "maxLevel": 1,
+                "tier": 8,
+                "column": 0,
+                "currency": "DESERT_WHISPERS"
+            },
+            "forest_speed": {
+                "name": "Forest Speed",
+                "maxLevel": 50,
+                "tier": 8,
+                "column": 1,
+                "currency": "DESERT_WHISPERS"
+            },
+            "essence_fortune": {
+                "name": "Essence Fortune",
+                "maxLevel": 50,
+                "tier": 8,
+                "column": 2,
+                "currency": "DESERT_WHISPERS"
+            },
+            "timber": {
+                "name": "Timber",
+                "maxLevel": 10,
+                "tier": 8,
+                "column": 3,
+                "currency": "DESERT_WHISPERS"
+            },
+            "two_for_one": {
+                "name": "Two For One",
+                "maxLevel": 100,
+                "tier": 8,
+                "column": 4,
+                "currency": "DESERT_WHISPERS"
+            },
+            "forest_strength": {
+                "name": "Forest Strength",
+                "maxLevel": 50,
+                "tier": 8,
+                "column": 5,
+                "currency": "DESERT_WHISPERS"
+            },
+            "beekeeper": {
+                "name": "Beekeeper",
+                "maxLevel": 1,
+                "tier": 8,
+                "column": 6,
+                "currency": "DESERT_WHISPERS"
+            }
+        }
+    }
+}

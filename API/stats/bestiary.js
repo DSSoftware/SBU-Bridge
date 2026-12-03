@@ -1,78 +1,81 @@
 const constants = require('../constants/bestiary.js');
 const Logger = require('#root/src/Logger.js');
 
-function formatBestiaryMobs(userProfile, mobs) {
-    const output = [];
-    for (const mob of mobs) {
-        const mobBracket = constants.BESTIARY_BRACKETS[mob.bracket];
+function getTierThresholds(mob) {
+    const bracket = mob.bracketType
+        ? constants.BESTIARY_BRACKET_SETS?.[mob.bracketType]?.[mob.bracket]
+        : constants.BESTIARY_BRACKETS[mob.bracket];
 
-        const totalKills = mob.mobs.reduce((acc, cur) => {
-            return acc + (userProfile.bestiary.kills[cur] ?? 0);
-        }, 0);
+    return (bracket ?? []).filter((kills) => kills <= mob.cap);
+}
 
-        const maxKills = mob.cap;
-        const nextTierKills = mobBracket.find((tier) => totalKills < tier && tier <= maxKills);
-        const tier = nextTierKills ? mobBracket.indexOf(nextTierKills) : mobBracket.indexOf(maxKills) + 1;
+function formatBestiaryMob(kills, mob, category) {
+    const thresholds = getTierThresholds(mob);
+    const totalKills = mob.ids.reduce((total, id) => total + (kills[id] ?? 0), 0);
 
-        output.push({
-            name: mob.name,
-            kills: totalKills,
-            nextTierKills: nextTierKills ?? null,
-            maxKills: maxKills,
-            tier: tier,
-            maxTier: mobBracket.indexOf(maxKills) + 1
-        });
-    }
+    const tier = thresholds.filter((threshold) => totalKills >= threshold).length;
+    const maxTier = thresholds.length;
 
-    return output;
+    return {
+        name: mob.name,
+        category,
+        kills: totalKills,
+        tier,
+        maxTier,
+        maxKills: mob.cap,
+        nextTierKills: tier < maxTier ? thresholds[tier] : null,
+        discovered: totalKills > 0
+    };
+}
+
+function summarise(mobs) {
+    return {
+        mobs,
+        mobsUnlocked: mobs.filter((mob) => mob.discovered).length,
+        mobsMaxed: mobs.filter((mob) => mob.tier === mob.maxTier).length,
+        tiersUnlocked: mobs.reduce((total, mob) => total + mob.tier, 0),
+        totalTiers: mobs.reduce((total, mob) => total + mob.maxTier, 0)
+    };
 }
 
 function getBestiary(userProfile) {
     try {
-        if (userProfile.bestiary?.kills === undefined) {
+        const kills = userProfile?.bestiary?.kills;
+        if (kills === undefined) {
             return null;
         }
 
-        const output = {};
-        let tiersUnlocked = 0,
-            totalTiers = 0;
-        for (const [category, data] of Object.entries(constants.BESTIARY)) {
-            const { name, mobs } = data;
-            output[category] = { name };
+        const categories = {};
+        const allMobs = [];
 
-            if (category === 'fishing') {
-                for (const [key, value] of Object.entries(data)) {
-                    if (key === 'name') continue;
-
-                    output[category][key] = {
-                        name: value.name
-                    };
-
-                    output[category][key].mobs = formatBestiaryMobs(userProfile, value.mobs);
-
-                    tiersUnlocked += output[category][key].mobs.reduce((acc, cur) => acc + cur.tier, 0);
-                    totalTiers += output[category][key].mobs.reduce((acc, cur) => acc + cur.maxTier, 0);
-                    output[category][key].mobsUnlocked = output[category][key].mobs.length;
-                    output[category][key].mobsMaxed = output[category][key].mobs.filter(
-                        (mob) => mob.tier === mob.maxTier
-                    ).length;
+        for (const category of constants.BESTIARY_CATEGORIES) {
+            if (category.subcategories) {
+                const subcategories = {};
+                for (const sub of category.subcategories) {
+                    const mobs = sub.mobs.map((mob) => formatBestiaryMob(kills, mob, `${category.name} - ${sub.name}`));
+                    subcategories[sub.id] = { name: sub.name, ...summarise(mobs) };
+                    allMobs.push(...mobs);
                 }
-            } else {
-                output[category].mobs = formatBestiaryMobs(userProfile, mobs);
-                output[category].mobsUnlocked = output[category].mobs.length;
-                output[category].mobsMaxed = output[category].mobs.filter((mob) => mob.tier === mob.maxTier).length;
 
-                tiersUnlocked += output[category].mobs.reduce((acc, cur) => acc + cur.tier, 0);
-                totalTiers += output[category].mobs.reduce((acc, cur) => acc + cur.maxTier, 0);
+                const mobs = Object.values(subcategories).flatMap((sub) => sub.mobs);
+                categories[category.id] = { name: category.name, subcategories, ...summarise(mobs) };
+            } else {
+                const mobs = category.mobs.map((mob) => formatBestiaryMob(kills, mob, category.name));
+                categories[category.id] = { name: category.name, ...summarise(mobs) };
+                allMobs.push(...mobs);
             }
         }
 
+        const { tiersUnlocked, totalTiers } = summarise(allMobs);
+
         return {
-            categories: output,
+            categories,
+            mobs: allMobs,
             tiersUnlocked,
             totalTiers,
-            milestone: tiersUnlocked / 10,
-            maxMilestone: totalTiers / 10
+            milestone: Math.floor(tiersUnlocked / 10),
+            maxMilestone: Math.floor(totalTiers / 10),
+            claimedMilestone: userProfile.bestiary?.milestone?.last_claimed_milestone ?? null
         };
     } catch (error) {
         Logger.warnMessage(error);

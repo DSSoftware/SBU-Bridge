@@ -19,6 +19,13 @@ async function getLatestProfile(uuid, options = { museum: false, garden: false }
         const data = cache.get(uuid);
 
         if (data.last_save + 300000 > Date.now()) {
+            if (options.museum && !('museum' in data)) {
+                Object.assign(data, await getMuseum(data.profileData.profile_id, uuid));
+            }
+            if (options.garden && !('garden' in data)) {
+                Object.assign(data, await getGarden(data.profileData.profile_id, uuid));
+            }
+
             return data;
         }
     }
@@ -28,10 +35,7 @@ async function getLatestProfile(uuid, options = { museum: false, garden: false }
         throw error?.response?.data?.cause ?? 'Request to Hypixel API failed. Please try again!';
     });
 
-    if (
-        profileResv2.profiles == null ||
-        profileResv2.profiles.length == 0
-    ) {
+    if (profileResv2.profiles == null || profileResv2.profiles.length == 0) {
         throw 'Player has no SkyBlock profiles.';
     }
 
@@ -79,7 +83,6 @@ async function getLatestProfile(uuid, options = { museum: false, garden: false }
         uuid: uuid,
         ...(options.museum ? await getMuseum(profileDatav2.profile_id, uuid) : {}),
         ...(options.garden ? await getGarden(profileDatav2.profile_id, uuid) : {})
-
     };
 
     cache.set(uuid, output);

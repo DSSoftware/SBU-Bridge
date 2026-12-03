@@ -70,7 +70,7 @@ class SkillsOverflowCommand extends minecraftCommand {
                 const level = Math.floor(uncapped.levelWithProgress ?? 0);
 
                 if (skill !== 'runecrafting' && skill !== 'social') {
-                    saPoints += level;
+                    saPoints += uncapped.levelWithProgress ?? 0;
                     saSkills++;
                 }
 
@@ -120,13 +120,25 @@ function calcUncappedSkill(skill, experience) {
         level = currentLevel;
     }
 
-    const postCapXpForNext = Math.max(1, fallbackXpForNext);
-    while (xpSpent + postCapXpForNext <= experience) {
-        xpSpent += postCapXpForNext;
-        level++;
-    }
+    let xpForNext = level < tableMaxLevel ? Number(xpTable[level]) : Math.max(1, fallbackXpForNext);
 
-    const xpForNext = level < tableMaxLevel ? Number(xpTable[level] ?? postCapXpForNext) : postCapXpForNext;
+    if (level >= tableMaxLevel) {
+        if (tableName === 'normal') {
+            let slope = 600_000;
+            xpForNext = fallbackXpForNext + slope;
+            while (xpSpent + xpForNext <= experience) {
+                xpSpent += xpForNext;
+                level++;
+                xpForNext += slope;
+                if (level % 10 === 0) slope *= 2;
+            }
+        } else {
+            while (xpSpent + xpForNext <= experience) {
+                xpSpent += xpForNext;
+                level++;
+            }
+        }
+    }
 
     const xpCurrent = Math.max(0, experience - xpSpent);
     const progress = Math.max(0, Math.min(xpCurrent / xpForNext, 1));

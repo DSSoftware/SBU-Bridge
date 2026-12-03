@@ -1,0 +1,4067 @@
+{
+    "source": "https://raw.githubusercontent.com/NotEnoughUpdates/NotEnoughUpdates-REPO/master/constants/bestiary.json",
+    "updated": "2026-11-27T23:37:01.918Z",
+    "brackets": {
+        "1": [
+            20,
+            40,
+            60,
+            100,
+            200,
+            400,
+            800,
+            1400,
+            2000,
+            3000,
+            6000,
+            12000,
+            20000,
+            30000,
+            40000,
+            50000,
+            60000,
+            72000,
+            86000,
+            100000,
+            200000,
+            400000,
+            600000,
+            800000,
+            1000000
+        ],
+        "2": [
+            5,
+            10,
+            15,
+            25,
+            50,
+            100,
+            200,
+            350,
+            500,
+            750,
+            1500,
+            3000,
+            5000,
+            7500,
+            10000,
+            12500,
+            15000,
+            18000,
+            21500,
+            25000,
+            50000,
+            100000,
+            150000,
+            200000,
+            250000
+        ],
+        "3": [
+            4,
+            8,
+            12,
+            16,
+            20,
+            40,
+            80,
+            140,
+            200,
+            300,
+            600,
+            1200,
+            2000,
+            3000,
+            4000,
+            5000,
+            6000,
+            7200,
+            8600,
+            10000,
+            20000,
+            40000,
+            60000,
+            80000,
+            100000
+        ],
+        "4": [
+            2,
+            4,
+            6,
+            10,
+            15,
+            20,
+            25,
+            35,
+            50,
+            75,
+            150,
+            300,
+            500,
+            750,
+            1000,
+            1350,
+            1650,
+            2000,
+            2500,
+            3000,
+            5000,
+            10000,
+            15000,
+            20000,
+            25000
+        ],
+        "5": [
+            1,
+            2,
+            3,
+            5,
+            7,
+            10,
+            15,
+            20,
+            25,
+            30,
+            60,
+            120,
+            200,
+            300,
+            400,
+            500,
+            600,
+            720,
+            860,
+            1000,
+            2000,
+            4000,
+            6000,
+            8000,
+            10000
+        ],
+        "6": [
+            1,
+            2,
+            3,
+            5,
+            7,
+            9,
+            12,
+            16,
+            20,
+            25,
+            50,
+            80,
+            125,
+            175,
+            250,
+            325,
+            425,
+            525,
+            625,
+            750,
+            1500,
+            3000,
+            4500,
+            6000,
+            7500
+        ],
+        "7": [
+            1,
+            2,
+            3,
+            5,
+            7,
+            9,
+            11,
+            14,
+            17,
+            20,
+            30,
+            40,
+            55,
+            75,
+            100,
+            150,
+            200,
+            275,
+            375,
+            500,
+            1000,
+            1500,
+            2000,
+            2500,
+            3000
+        ],
+        "8": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            11,
+            14,
+            17,
+            20,
+            25,
+            30,
+            35,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            180,
+            200
+        ]
+    },
+    "bracketSets": {
+        "CRITTERS": {
+            "1": [
+                1,
+                5,
+                10,
+                20,
+                35,
+                50,
+                65,
+                85,
+                105,
+                125
+            ],
+            "2": [
+                1,
+                5,
+                10,
+                15,
+                25,
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "3": [
+                1,
+                5,
+                10,
+                15,
+                20,
+                25,
+                35,
+                45,
+                60,
+                75
+            ],
+            "4": [
+                1,
+                3,
+                6,
+                10,
+                15,
+                20,
+                25,
+                30,
+                40,
+                50
+            ],
+            "5": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8,
+                10,
+                15,
+                20,
+                25
+            ]
+        }
+    },
+    "categories": [
+        {
+            "id": "dynamic",
+            "name": "Private Island",
+            "mobs": [
+                {
+                    "name": "Bat",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "forest_island_bat_3"
+                    ]
+                },
+                {
+                    "name": "Creeper",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "creeper_1"
+                    ]
+                },
+                {
+                    "name": "Enderman",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "enderman_1",
+                        "enderman_2",
+                        "enderman_3",
+                        "enderman_4",
+                        "enderman_5",
+                        "enderman_6",
+                        "enderman_7",
+                        "enderman_8",
+                        "enderman_9",
+                        "enderman_10",
+                        "enderman_11",
+                        "enderman_12",
+                        "enderman_13",
+                        "enderman_14",
+                        "enderman_15"
+                    ]
+                },
+                {
+                    "name": "Skeleton",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "skeleton_1",
+                        "skeleton_2",
+                        "skeleton_3",
+                        "skeleton_4",
+                        "skeleton_5",
+                        "skeleton_6",
+                        "skeleton_7",
+                        "skeleton_8",
+                        "skeleton_9",
+                        "skeleton_10",
+                        "skeleton_11",
+                        "skeleton_12",
+                        "skeleton_13",
+                        "skeleton_14",
+                        "skeleton_15"
+                    ]
+                },
+                {
+                    "name": "Slime",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "slime_1",
+                        "slime_2",
+                        "slime_3",
+                        "slime_4",
+                        "slime_5",
+                        "slime_6",
+                        "slime_7",
+                        "slime_8",
+                        "slime_9",
+                        "slime_10",
+                        "slime_11",
+                        "slime_12",
+                        "slime_13",
+                        "slime_14",
+                        "slime_15"
+                    ]
+                },
+                {
+                    "name": "Spider",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "spider_1",
+                        "spider_2",
+                        "spider_3",
+                        "spider_4",
+                        "spider_5",
+                        "spider_6",
+                        "spider_7",
+                        "spider_8",
+                        "spider_9",
+                        "spider_10",
+                        "spider_11",
+                        "spider_12",
+                        "spider_13",
+                        "spider_14",
+                        "spider_15"
+                    ]
+                },
+                {
+                    "name": "Witch",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "witch_1",
+                        "witch_2",
+                        "witch_3",
+                        "witch_4",
+                        "witch_5",
+                        "witch_6",
+                        "witch_7",
+                        "witch_8",
+                        "witch_9",
+                        "witch_10",
+                        "witch_11",
+                        "witch_12",
+                        "witch_13",
+                        "witch_14",
+                        "witch_15"
+                    ]
+                },
+                {
+                    "name": "Zombie",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "zombie_1",
+                        "zombie_2",
+                        "zombie_3",
+                        "zombie_4",
+                        "zombie_5",
+                        "zombie_6",
+                        "zombie_7",
+                        "zombie_8",
+                        "zombie_9",
+                        "zombie_10",
+                        "zombie_11",
+                        "zombie_12",
+                        "zombie_13",
+                        "zombie_14",
+                        "zombie_15"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "hub",
+            "name": "Hub",
+            "mobs": [
+                {
+                    "name": "Crypt Ghoul",
+                    "cap": 25000,
+                    "bracket": 2,
+                    "ids": [
+                        "unburried_zombie_30"
+                    ]
+                },
+                {
+                    "name": "Golden Ghoul",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "unburried_zombie_60"
+                    ]
+                },
+                {
+                    "name": "Graveyard Zombie",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "graveyard_zombie_1"
+                    ]
+                },
+                {
+                    "name": "Old Wolf",
+                    "cap": 400,
+                    "bracket": 5,
+                    "ids": [
+                        "old_wolf_50"
+                    ]
+                },
+                {
+                    "name": "Shiny Pig",
+                    "cap": 400,
+                    "bracket": 5,
+                    "ids": [
+                        "shiny_pig_1"
+                    ]
+                },
+                {
+                    "name": "Wolf",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "ruin_wolf_15"
+                    ]
+                },
+                {
+                    "name": "Zombie Villager",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "zombie_villager_1"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "farming_1",
+            "name": "The Farming Islands",
+            "mobs": [
+                {
+                    "name": "Chicken",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "farming_chicken_1"
+                    ]
+                },
+                {
+                    "name": "Cow",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "farming_cow_1"
+                    ]
+                },
+                {
+                    "name": "Mushroom Cow",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "mushroom_cow_1"
+                    ]
+                },
+                {
+                    "name": "Pig",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "farming_pig_1"
+                    ]
+                },
+                {
+                    "name": "Rabbit",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "farming_rabbit_1"
+                    ]
+                },
+                {
+                    "name": "Sheep",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "farming_sheep_1"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "combat_1",
+            "name": "Spider's Den",
+            "mobs": [
+                {
+                    "name": "Arachne",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "arachne_500",
+                        "arachne_300"
+                    ]
+                },
+                {
+                    "name": "Arachne's Brood",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "arachne_brood_200",
+                        "arachne_brood_100"
+                    ]
+                },
+                {
+                    "name": "Arachne's Keeper",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "arachne_keeper_100"
+                    ]
+                },
+                {
+                    "name": "Broodmother",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "brood_mother_spider_12"
+                    ]
+                },
+                {
+                    "name": "Dasher Spider",
+                    "cap": 10000,
+                    "bracket": 2,
+                    "ids": [
+                        "dasher_spider_50",
+                        "dasher_spider_45",
+                        "dasher_spider_42",
+                        "dasher_spider_4",
+                        "dasher_spider_6"
+                    ]
+                },
+                {
+                    "name": "Flint Skeleton",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "respawning_skeleton_2"
+                    ]
+                },
+                {
+                    "name": "Rain Slime",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "random_slime_8",
+                        "random_slime_20",
+                        "slimey_slime_50"
+                    ]
+                },
+                {
+                    "name": "Silverfish",
+                    "cap": 10000,
+                    "bracket": 2,
+                    "ids": [
+                        "jockey_shot_silverfish_3",
+                        "splitter_spider_silverfish_2",
+                        "splitter_spider_silverfish_45",
+                        "splitter_spider_silverfish_42",
+                        "splitter_spider_silverfish_50",
+                        "jockey_shot_silverfish_42"
+                    ]
+                },
+                {
+                    "name": "Spider Jockey",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "spider_jockey_3",
+                        "spider_jockey_42",
+                        "spider_jockey_5"
+                    ]
+                },
+                {
+                    "name": "Splitter Spider",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "splitter_spider_2",
+                        "splitter_spider_45",
+                        "splitter_spider_42",
+                        "splitter_spider_50",
+                        "splitter_spider_4",
+                        "splitter_spider_6"
+                    ]
+                },
+                {
+                    "name": "Voracious Spider",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "voracious_spider_50",
+                        "voracious_spider_42",
+                        "voracious_spider_45",
+                        "voracious_spider_10"
+                    ]
+                },
+                {
+                    "name": "Weaver Spider",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "weaver_spider_3",
+                        "weaver_spider_4",
+                        "weaver_spider_5",
+                        "weaver_spider_6",
+                        "weaver_spider_42",
+                        "weaver_spider_45",
+                        "weaver_spider_50"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "combat_3",
+            "name": "The End",
+            "mobs": [
+                {
+                    "name": "Dragon",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "protector_dragon_100",
+                        "old_dragon_100",
+                        "young_dragon_100",
+                        "wise_dragon_100",
+                        "superior_dragon_100",
+                        "strong_dragon_100",
+                        "unstable_dragon_100"
+                    ]
+                },
+                {
+                    "name": "Enderman",
+                    "cap": 3000,
+                    "bracket": 7,
+                    "ids": [
+                        "enderman_50",
+                        "enderman_45",
+                        "enderman_42"
+                    ]
+                },
+                {
+                    "name": "Endermite",
+                    "cap": 3000,
+                    "bracket": 7,
+                    "ids": [
+                        "nest_endermite_50",
+                        "endermite_37",
+                        "endermite_40"
+                    ]
+                },
+                {
+                    "name": "End Stone Protector",
+                    "cap": 100,
+                    "bracket": 8,
+                    "ids": [
+                        "corrupted_protector_100"
+                    ]
+                },
+                {
+                    "name": "Obsidian Defender",
+                    "cap": 3000,
+                    "bracket": 7,
+                    "ids": [
+                        "obsidian_wither_55"
+                    ]
+                },
+                {
+                    "name": "Voidling Extremist",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "voidling_extremist_100"
+                    ]
+                },
+                {
+                    "name": "Voidling Fanatic",
+                    "cap": 10000,
+                    "bracket": 5,
+                    "ids": [
+                        "voidling_fanatic_85"
+                    ]
+                },
+                {
+                    "name": "Seer",
+                    "cap": 3000,
+                    "bracket": 7,
+                    "ids": [
+                        "watcher_55"
+                    ]
+                },
+                {
+                    "name": "Zealot",
+                    "cap": 10000,
+                    "bracket": 5,
+                    "ids": [
+                        "zealot_bruiser_100",
+                        "zealot_enderman_55",
+                        "zealot_special_enderman_55"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "crimson_isle",
+            "name": "Crimson Isle",
+            "mobs": [
+                {
+                    "name": "Ashfang",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "ashfang_200"
+                    ]
+                },
+                {
+                    "name": "Barbarian Duke X",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "barbarian_duke_x_200"
+                    ]
+                },
+                {
+                    "name": "Bladesoul",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "bladesoul_200"
+                    ]
+                },
+                {
+                    "name": "Blaze",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "blaze_25",
+                        "blaze_70",
+                        "bezal_80",
+                        "mutated_blaze_70"
+                    ]
+                },
+                {
+                    "name": "Flaming Spider",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "flaming_spider_80"
+                    ]
+                },
+                {
+                    "name": "Flare",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "flare_90"
+                    ]
+                },
+                {
+                    "name": "Ghast",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "ghast_85",
+                        "dive_ghast_90"
+                    ]
+                },
+                {
+                    "name": "Kada Knight",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "kada_knight_90"
+                    ]
+                },
+                {
+                    "name": "Mage Outlaw",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "mage_outlaw_200"
+                    ]
+                },
+                {
+                    "name": "Magma Boss",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "magma_boss_500"
+                    ]
+                },
+                {
+                    "name": "Magma Cube",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "pack_magma_cube_90",
+                        "magma_cube_75",
+                        "fireball_magma_cube_75"
+                    ]
+                },
+                {
+                    "name": "Magma Cube Rider",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "magma_cube_rider_90"
+                    ]
+                },
+                {
+                    "name": "Matcho",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "matcho_100"
+                    ]
+                },
+                {
+                    "name": "Millennia-Aged Blaze",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "old_blaze_110"
+                    ]
+                },
+                {
+                    "name": "Mushroom Bull",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "charging_mushroom_cow_80"
+                    ]
+                },
+                {
+                    "name": "Smoldering Blaze",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "smoldering_blaze_95"
+                    ]
+                },
+                {
+                    "name": "Tentacle",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "hellwisp_100"
+                    ]
+                },
+                {
+                    "name": "Vanquisher",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "vanquisher_100"
+                    ]
+                },
+                {
+                    "name": "Wither Skeleton",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "wither_skeleton_70"
+                    ]
+                },
+                {
+                    "name": "Wither Spectre",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "wither_spectre_70"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "mining_2",
+            "name": "Deep Caverns",
+            "mobs": [
+                {
+                    "name": "Emerald Slime",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "emerald_slime_5",
+                        "emerald_slime_10"
+                    ]
+                },
+                {
+                    "name": "Lapis Zombie",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "lapis_zombie_7"
+                    ]
+                },
+                {
+                    "name": "Miner Skeleton",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "diamond_skeleton_15",
+                        "diamond_skeleton_20"
+                    ]
+                },
+                {
+                    "name": "Miner Zombie",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "diamond_zombie_15",
+                        "diamond_zombie_20"
+                    ]
+                },
+                {
+                    "name": "Redstone Pigman",
+                    "cap": 200,
+                    "bracket": 1,
+                    "ids": [
+                        "redstone_pigman_10"
+                    ]
+                },
+                {
+                    "name": "Sneaky Creeper",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "invisible_creeper_3"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "mining_3",
+            "name": "Dwarven Mines",
+            "mobs": [
+                {
+                    "name": "Diamond Goblin",
+                    "cap": 50,
+                    "bracket": 8,
+                    "ids": [
+                        "goblin_500"
+                    ]
+                },
+                {
+                    "name": "Ghost",
+                    "cap": 25000,
+                    "bracket": 2,
+                    "ids": [
+                        "caverns_ghost_250"
+                    ]
+                },
+                {
+                    "name": "Glacite Bowman",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "glacite_bowman_165"
+                    ]
+                },
+                {
+                    "name": "Glacite Caver",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "glacite_caver_200"
+                    ]
+                },
+                {
+                    "name": "Glacite Mage",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "glacite_mage_155"
+                    ]
+                },
+                {
+                    "name": "Glacite Mutt",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "glacite_mutt_180"
+                    ]
+                },
+                {
+                    "name": "Glacite Walker",
+                    "cap": 3000,
+                    "bracket": 1,
+                    "ids": [
+                        "ice_walker_45"
+                    ]
+                },
+                {
+                    "name": "Goblin",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "goblin_weakling_melee_25",
+                        "goblin_weakling_melee_40",
+                        "goblin_weakling_bow_25",
+                        "goblin_weakling_bow_40",
+                        "goblin_creepertamer_100",
+                        "goblin_pitfighter_70",
+                        "goblin_knife_thrower_25",
+                        "goblin_knife_thrower_40",
+                        "goblin_flamethrower_100",
+                        "goblin_murderlover_200"
+                    ]
+                },
+                {
+                    "name": "Goblin Raiders",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "goblin_weakling_melee_5",
+                        "goblin_weakling_bow_5",
+                        "goblin_creepertamer_90",
+                        "goblin_creeper_20",
+                        "goblin_battler_60",
+                        "goblin_murderlover_150",
+                        "goblin_golem_150"
+                    ]
+                },
+                {
+                    "name": "Golden Goblin",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "goblin_50"
+                    ]
+                },
+                {
+                    "name": "Littlefoot",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "littlefoot_533"
+                    ]
+                },
+                {
+                    "name": "Powder Ghast",
+                    "cap": 50,
+                    "bracket": 8,
+                    "ids": [
+                        "powder_ghast_1"
+                    ]
+                },
+                {
+                    "name": "Star Sentry",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "crystal_sentry_50"
+                    ]
+                },
+                {
+                    "name": "Treasure Hoarder",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "treasure_hoarder_70"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "crystal_hollows",
+            "name": "Crystal Hollows",
+            "mobs": [
+                {
+                    "name": "Automaton",
+                    "cap": 3000,
+                    "bracket": 1,
+                    "ids": [
+                        "automaton_100",
+                        "automaton_150"
+                    ]
+                },
+                {
+                    "name": "Bal",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "bal_boss_100"
+                    ]
+                },
+                {
+                    "name": "Boss Corleone",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "team_treasurite_corleone_200"
+                    ]
+                },
+                {
+                    "name": "Butterfly",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "butterfly_100"
+                    ]
+                },
+                {
+                    "name": "Grunt",
+                    "cap": 3000,
+                    "bracket": 1,
+                    "ids": [
+                        "team_treasurite_grunt_50",
+                        "team_treasurite_viper_100",
+                        "team_treasurite_wendy_100",
+                        "team_treasurite_sebastian_100"
+                    ]
+                },
+                {
+                    "name": "Key Guardian",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "key_guardian_100"
+                    ]
+                },
+                {
+                    "name": "Sludge",
+                    "cap": 3000,
+                    "bracket": 1,
+                    "ids": [
+                        "sludge_5",
+                        "sludge_10",
+                        "sludge_100"
+                    ]
+                },
+                {
+                    "name": "Thyst",
+                    "cap": 400,
+                    "bracket": 5,
+                    "ids": [
+                        "thyst_20"
+                    ]
+                },
+                {
+                    "name": "Stoneworm",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "worm_5",
+                        "scatha_10"
+                    ]
+                },
+                {
+                    "name": "Yog",
+                    "cap": 3000,
+                    "bracket": 1,
+                    "ids": [
+                        "yog_100"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "foraging_1",
+            "name": "The Park",
+            "mobs": [
+                {
+                    "name": "Howling Spirit",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "howling_spirit_35"
+                    ]
+                },
+                {
+                    "name": "Pack Spirit",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "pack_spirit_30"
+                    ]
+                },
+                {
+                    "name": "Soul of the Alpha",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "soul_of_the_alpha_55"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "foraging_2",
+            "name": "Moonglade Marsh",
+            "mobs": [
+                {
+                    "name": "Azure",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "azure_2"
+                    ]
+                },
+                {
+                    "name": "Bambuleaf",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "bambuleaf_5"
+                    ]
+                },
+                {
+                    "name": "Birries",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "birries_10"
+                    ]
+                },
+                {
+                    "name": "Bogged",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "bogged_10"
+                    ]
+                },
+                {
+                    "name": "Chill",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "chillblade_31",
+                        "chillshot_31"
+                    ]
+                },
+                {
+                    "name": "Cod",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "cod_2"
+                    ]
+                },
+                {
+                    "name": "Coralot",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "coralot_1"
+                    ]
+                },
+                {
+                    "name": "Dreadwing",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "dreadwing_10"
+                    ]
+                },
+                {
+                    "name": "Ent",
+                    "cap": 500,
+                    "bracket": 7,
+                    "ids": [
+                        "ent_14"
+                    ]
+                },
+                {
+                    "name": "Hewver",
+                    "cap": 50,
+                    "bracket": 4,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "hewver_69"
+                    ]
+                },
+                {
+                    "name": "Hideonleaf",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "hideonleaf_12"
+                    ]
+                },
+                {
+                    "name": "Honeyhog",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "honeyhog_32"
+                    ]
+                },
+                {
+                    "name": "Honeymite",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "honeymite_52"
+                    ]
+                },
+                {
+                    "name": "Invisibug",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "invisibug_4"
+                    ]
+                },
+                {
+                    "name": "Joydive",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "joydive_5"
+                    ]
+                },
+                {
+                    "name": "Lumisquid",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "lumisquid_10"
+                    ]
+                },
+                {
+                    "name": "Mochibear",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "mochibear_5"
+                    ]
+                },
+                {
+                    "name": "Mossybit",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "mossybit_9"
+                    ]
+                },
+                {
+                    "name": "Murkbat",
+                    "cap": 50,
+                    "bracket": 4,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "murkbat_58"
+                    ]
+                },
+                {
+                    "name": "Nessie",
+                    "cap": 50,
+                    "bracket": 8,
+                    "ids": [
+                        "nessie_302"
+                    ]
+                },
+                {
+                    "name": "Phanflare",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "phanflare_10"
+                    ]
+                },
+                {
+                    "name": "Phanpyre",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "phanpyre_10"
+                    ]
+                },
+                {
+                    "name": "Salmon",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "salmon_2"
+                    ]
+                },
+                {
+                    "name": "Shellwise",
+                    "cap": 50,
+                    "bracket": 4,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "shellwise_10",
+                        "shellwise_12",
+                        "shellwise_14"
+                    ]
+                },
+                {
+                    "name": "Spike",
+                    "cap": 25,
+                    "bracket": 5,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "spike_pufferfish_5"
+                    ]
+                },
+                {
+                    "name": "Stag Beetle",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "stag_beetle_29"
+                    ]
+                },
+                {
+                    "name": "Stridersurfer",
+                    "cap": 750,
+                    "bracket": 6,
+                    "ids": [
+                        "strider_20",
+                        "strider_21"
+                    ]
+                },
+                {
+                    "name": "Tadgang",
+                    "cap": 750,
+                    "bracket": 6,
+                    "ids": [
+                        "tadgang_frog_8",
+                        "tadgang_frog_10"
+                    ]
+                },
+                {
+                    "name": "The Loch Emperor",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "skeleton_emperor_150",
+                        "guardian_emperor_150"
+                    ]
+                },
+                {
+                    "name": "Tidetot",
+                    "cap": 50,
+                    "bracket": 4,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "tidetot_10",
+                        "seacurse_15",
+                        "hydrospear_25"
+                    ]
+                },
+                {
+                    "name": "Verdant",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "verdant_2"
+                    ]
+                },
+                {
+                    "name": "Wetwing",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "wetwing_chicken_18"
+                    ]
+                },
+                {
+                    "name": "Woodlouse",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "woodlouse_1"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "spooky_festival",
+            "name": "Spooky Festival",
+            "mobs": [
+                {
+                    "name": "Crazy Witch",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "batty_witch_60"
+                    ]
+                },
+                {
+                    "name": "Headless Horseman",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "horseman_horse_100"
+                    ]
+                },
+                {
+                    "name": "Phantom Spirit",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "phantom_spirit_35"
+                    ]
+                },
+                {
+                    "name": "Scary Jerry",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "scary_jerry_30"
+                    ]
+                },
+                {
+                    "name": "Trick or Treater",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "trick_or_treater_30"
+                    ]
+                },
+                {
+                    "name": "Wither Gourd",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "wither_gourd_40"
+                    ]
+                },
+                {
+                    "name": "Wraith",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "wraith_50"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "mythological_creatures",
+            "name": "Mythological Creatures",
+            "mobs": [
+                {
+                    "name": "Gaia Construct",
+                    "cap": 750,
+                    "bracket": 6,
+                    "ids": [
+                        "gaia_construct_85",
+                        "gaia_construct_140",
+                        "gaia_construct_260",
+                        "gaia_construct_325"
+                    ]
+                },
+                {
+                    "name": "Minos Champion",
+                    "cap": 500,
+                    "bracket": 7,
+                    "ids": [
+                        "minos_champion_175",
+                        "minos_champion_310",
+                        "minos_champion_550"
+                    ]
+                },
+                {
+                    "name": "Minos Hunter",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "minos_hunter_15",
+                        "minos_hunter_25",
+                        "minos_hunter_60",
+                        "minos_hunter_125",
+                        "minos_hunter_200"
+                    ]
+                },
+                {
+                    "name": "Minos Inquisitor",
+                    "cap": 500,
+                    "bracket": 7,
+                    "ids": [
+                        "minos_inquisitor_750",
+                        "minos_inquisitor_1250"
+                    ]
+                },
+                {
+                    "name": "Minotaur",
+                    "cap": 500,
+                    "bracket": 7,
+                    "ids": [
+                        "minotaur_45",
+                        "minotaur_120",
+                        "minotaur_210"
+                    ]
+                },
+                {
+                    "name": "Siamese Lynx",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "siamese_lynx_15",
+                        "siamese_lynx_25",
+                        "siamese_lynx_55",
+                        "siamese_lynx_85",
+                        "siamese_lynx_155",
+                        "siamese_lynx_200"
+                    ]
+                },
+                {
+                    "name": "Cretan Bull",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "cretan_bull_40",
+                        "cretan_bull_70",
+                        "cretan_bull_150",
+                        "cretan_bull_250"
+                    ]
+                },
+                {
+                    "name": "Harpy",
+                    "cap": 750,
+                    "bracket": 6,
+                    "ids": [
+                        "harpy_85",
+                        "harpy_110",
+                        "harpy_175",
+                        "harpy_325"
+                    ]
+                },
+                {
+                    "name": "King Minos",
+                    "cap": 50,
+                    "bracket": 8,
+                    "ids": [
+                        "king_minos_1750"
+                    ]
+                },
+                {
+                    "name": "Manticore",
+                    "cap": 50,
+                    "bracket": 8,
+                    "ids": [
+                        "manticore_1750"
+                    ]
+                },
+                {
+                    "name": "Sphinx",
+                    "cap": 500,
+                    "bracket": 7,
+                    "ids": [
+                        "sphinx_750",
+                        "sphinx_1250"
+                    ]
+                },
+                {
+                    "name": "Stranded Nymph",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "stranded_nymph_40",
+                        "stranded_nymph_70",
+                        "stranded_nymph_150",
+                        "stranded_nymph_250"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "jerry",
+            "name": "Jerry",
+            "mobs": [
+                {
+                    "name": "Blue Jerry",
+                    "cap": 30,
+                    "bracket": 5,
+                    "ids": [
+                        "mayor_jerry_blue_2"
+                    ]
+                },
+                {
+                    "name": "Golden Jerry",
+                    "cap": 20,
+                    "bracket": 7,
+                    "ids": [
+                        "mayor_jerry_golden_5"
+                    ]
+                },
+                {
+                    "name": "Green Jerry",
+                    "cap": 75,
+                    "bracket": 4,
+                    "ids": [
+                        "mayor_jerry_green_1"
+                    ]
+                },
+                {
+                    "name": "Purple Jerry",
+                    "cap": 25,
+                    "bracket": 6,
+                    "ids": [
+                        "mayor_jerry_purple_3"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "kuudra",
+            "name": "Kuudra",
+            "mobs": [
+                {
+                    "name": "Blazing Golem",
+                    "cap": 25,
+                    "bracket": 6,
+                    "ids": [
+                        "blazing_golem_100",
+                        "blazing_golem_200",
+                        "blazing_golem_300",
+                        "blazing_golem_400",
+                        "blazing_golem_500"
+                    ]
+                },
+                {
+                    "name": "Blight",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "blight_100",
+                        "blight_200",
+                        "blight_300",
+                        "blight_400",
+                        "blight_500"
+                    ]
+                },
+                {
+                    "name": "Dropship",
+                    "cap": 25,
+                    "bracket": 6,
+                    "ids": [
+                        "dropship_100",
+                        "dropship_200",
+                        "dropship_300",
+                        "dropship_400",
+                        "dropship_500"
+                    ]
+                },
+                {
+                    "name": "Explosive Imp",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "explosive_imp_100",
+                        "explosive_imp_200",
+                        "explosive_imp_300",
+                        "explosive_imp_400",
+                        "explosive_imp_500"
+                    ]
+                },
+                {
+                    "name": "Inferno Magma Cube",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "inferno_magma_cube_100",
+                        "inferno_magma_cube_200",
+                        "inferno_magma_cube_300",
+                        "inferno_magma_cube_400",
+                        "inferno_magma_cube_500"
+                    ]
+                },
+                {
+                    "name": "Kuudra Berserker",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "kuudra_berserker_100",
+                        "kuudra_berserker_200",
+                        "kuudra_berserker_300",
+                        "kuudra_berserker_400",
+                        "kuudra_berserker_500"
+                    ]
+                },
+                {
+                    "name": "Kuudra Follower",
+                    "cap": 25000,
+                    "bracket": 2,
+                    "ids": [
+                        "kuudra_follower_100",
+                        "kuudra_follower_200",
+                        "kuudra_follower_300",
+                        "kuudra_follower_400",
+                        "kuudra_follower_500"
+                    ]
+                },
+                {
+                    "name": "Kuudra Knocker",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "kuudra_knocker_100",
+                        "kuudra_knocker_200",
+                        "kuudra_knocker_300",
+                        "kuudra_knocker_400",
+                        "kuudra_knocker_500"
+                    ]
+                },
+                {
+                    "name": "Kuudra Landmine",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "kuudra_landmine_100",
+                        "kuudra_landmine_200",
+                        "kuudra_landmine_300",
+                        "kuudra_landmine_400",
+                        "kuudra_landmine_500"
+                    ]
+                },
+                {
+                    "name": "Kuudra Slasher",
+                    "cap": 25,
+                    "bracket": 6,
+                    "ids": [
+                        "kuudra_slasher_100",
+                        "kuudra_slasher_200",
+                        "kuudra_slasher_300",
+                        "kuudra_slasher_400",
+                        "kuudra_slasher_500"
+                    ]
+                },
+                {
+                    "name": "Magma Follower",
+                    "cap": 25,
+                    "bracket": 6,
+                    "ids": [
+                        "magma_follower_100",
+                        "magma_follower_200",
+                        "magma_follower_300",
+                        "magma_follower_400",
+                        "magma_follower_500"
+                    ]
+                },
+                {
+                    "name": "Wandering Blaze",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "wandering_blaze_100",
+                        "wandering_blaze_200",
+                        "wandering_blaze_300",
+                        "wandering_blaze_400",
+                        "wandering_blaze_500"
+                    ]
+                },
+                {
+                    "name": "Wither Sentry",
+                    "cap": 25,
+                    "bracket": 6,
+                    "ids": [
+                        "wither_sentry_100",
+                        "wither_sentry_200",
+                        "wither_sentry_300",
+                        "wither_sentry_400",
+                        "wither_sentry_500"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "fishing",
+            "name": "Fishing",
+            "subcategories": [
+                {
+                    "id": "fishing",
+                    "name": "Fishing",
+                    "mobs": [
+                        {
+                            "name": "Abyssal Miner",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "zombie_miner_150"
+                            ]
+                        },
+                        {
+                            "name": "Agarimoo",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "agarimoo_35"
+                            ]
+                        },
+                        {
+                            "name": "Blue Ringed Octopus",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "blue_ringed_octopus_275"
+                            ]
+                        },
+                        {
+                            "name": "Carrot King",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "carrot_king_25"
+                            ]
+                        },
+                        {
+                            "name": "Catfish",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "catfish_23"
+                            ]
+                        },
+                        {
+                            "name": "Deep Sea Protector",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "deep_sea_protector_60"
+                            ]
+                        },
+                        {
+                            "name": "Frog Man",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "frog_man_10"
+                            ]
+                        },
+                        {
+                            "name": "Guardian Defender",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "guardian_defender_45"
+                            ]
+                        },
+                        {
+                            "name": "Manta Ray",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "manta_ray_124"
+                            ]
+                        },
+                        {
+                            "name": "Mithril Grubber",
+                            "cap": 300,
+                            "bracket": 3,
+                            "ids": [
+                                "small_mithril_grubber_15",
+                                "medium_mithril_grubber_15",
+                                "large_mithril_grubber_15",
+                                "bloated_mithril_grubber_15"
+                            ]
+                        },
+                        {
+                            "name": "Inkling",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "night_squid_6"
+                            ]
+                        },
+                        {
+                            "name": "Oasis Rabbit",
+                            "cap": 300,
+                            "bracket": 3,
+                            "ids": [
+                                "oasis_rabbit_10"
+                            ]
+                        },
+                        {
+                            "name": "Oasis Sheep",
+                            "cap": 300,
+                            "bracket": 3,
+                            "ids": [
+                                "oasis_sheep_10"
+                            ]
+                        },
+                        {
+                            "name": "Poisoned Water Worm",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "poisoned_water_worm_25"
+                            ]
+                        },
+                        {
+                            "name": "Rider of the Deep",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "zombie_deep_20",
+                                "chicken_deep_20"
+                            ]
+                        },
+                        {
+                            "name": "Sea Archer",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "sea_archer_15"
+                            ]
+                        },
+                        {
+                            "name": "Sea Leech",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "sea_leech_30"
+                            ]
+                        },
+                        {
+                            "name": "Sea Walker",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "sea_walker_4"
+                            ]
+                        },
+                        {
+                            "name": "Sea Witch",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "sea_witch_15"
+                            ]
+                        },
+                        {
+                            "name": "Snapping Turtle",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "snapping_turtle_30"
+                            ]
+                        },
+                        {
+                            "name": "Squid",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "pond_squid_1"
+                            ]
+                        },
+                        {
+                            "name": "Water Hydra",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "water_hydra_100"
+                            ]
+                        },
+                        {
+                            "name": "Water Worm",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "water_worm_20"
+                            ]
+                        },
+                        {
+                            "name": "Wiki Tiki",
+                            "cap": 50,
+                            "bracket": 8,
+                            "ids": [
+                                "wiki_tiki_400"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "lava",
+                    "name": "Lava",
+                    "mobs": [
+                        {
+                            "name": "Fiery Scuttler",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "fiery_scuttler_475"
+                            ]
+                        },
+                        {
+                            "name": "Fire Eel",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "fire_eel_240"
+                            ]
+                        },
+                        {
+                            "name": "Fireproof Witch",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "fireproof_witch_75"
+                            ]
+                        },
+                        {
+                            "name": "Flaming Worm",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "flaming_worm_50"
+                            ]
+                        },
+                        {
+                            "name": "Fried Chicken",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "fried_chicken_30"
+                            ]
+                        },
+                        {
+                            "name": "Lava Blaze",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "lava_blaze_100"
+                            ]
+                        },
+                        {
+                            "name": "Lava Flame",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "lava_flame_230"
+                            ]
+                        },
+                        {
+                            "name": "Lava Leech",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "lava_leech_220"
+                            ]
+                        },
+                        {
+                            "name": "Lava Pigman",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "lava_pigman_100"
+                            ]
+                        },
+                        {
+                            "name": "Lord Jawbus",
+                            "cap": 50,
+                            "bracket": 8,
+                            "ids": [
+                                "lord_jawbus_600"
+                            ]
+                        },
+                        {
+                            "name": "Magma Pillar",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "magma_pillar_220"
+                            ]
+                        },
+                        {
+                            "name": "Magma Slug",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "magma_slug_200"
+                            ]
+                        },
+                        {
+                            "name": "Moogma",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "moogma_210"
+                            ]
+                        },
+                        {
+                            "name": "Plhlegblast",
+                            "cap": 7,
+                            "bracket": 7,
+                            "ids": [
+                                "pond_squid_300"
+                            ]
+                        },
+                        {
+                            "name": "Pyroclastic Worm",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "pyroclastic_worm_240"
+                            ]
+                        },
+                        {
+                            "name": "Ragnarok",
+                            "cap": 50,
+                            "bracket": 8,
+                            "ids": [
+                                "ragnarok_666"
+                            ]
+                        },
+                        {
+                            "name": "Taurus",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "pig_rider_250"
+                            ]
+                        },
+                        {
+                            "name": "Thunder",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "thunder_400"
+                            ]
+                        },
+                        {
+                            "name": "Volcanic Snail",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "volcanic_snail_90"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "spooky_festival",
+                    "name": "Spooky Festival",
+                    "mobs": [
+                        {
+                            "name": "Grim Reaper",
+                            "cap": 50,
+                            "bracket": 8,
+                            "ids": [
+                                "grim_reaper_190"
+                            ]
+                        },
+                        {
+                            "name": "Jumpin' Jack",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "sea_guardian_10"
+                            ]
+                        },
+                        {
+                            "name": "Nightmare",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "nightmare_24"
+                            ]
+                        },
+                        {
+                            "name": "Phantom Fisher",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "phantom_fisherman_160"
+                            ]
+                        },
+                        {
+                            "name": "Scarecrow",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "scarecrow_9"
+                            ]
+                        },
+                        {
+                            "name": "Werewolf",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "werewolf_50"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "fishing_festival",
+                    "name": "Fishing Festival",
+                    "mobs": [
+                        {
+                            "name": "Blue Shark",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "blue_shark_20"
+                            ]
+                        },
+                        {
+                            "name": "Great White Shark",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "great_white_shark_180"
+                            ]
+                        },
+                        {
+                            "name": "Nurse Shark",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "nurse_shark_6"
+                            ]
+                        },
+                        {
+                            "name": "Tiger Shark",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "tiger_shark_50"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "winter",
+                    "name": "Winter",
+                    "mobs": [
+                        {
+                            "name": "Frosty",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "frosty_the_snowman_13"
+                            ]
+                        },
+                        {
+                            "name": "Frozen Steve",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "frozen_steve_7"
+                            ]
+                        },
+                        {
+                            "name": "Grinch",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "grinch_21"
+                            ]
+                        },
+                        {
+                            "name": "Nutcracker",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "nutcracker_50"
+                            ]
+                        },
+                        {
+                            "name": "Reindrake",
+                            "cap": 50,
+                            "bracket": 8,
+                            "ids": [
+                                "reindrake_100"
+                            ]
+                        },
+                        {
+                            "name": "Yeti",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "yeti_175"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "backwater_bayou",
+                    "name": "Backwater Bayou",
+                    "mobs": [
+                        {
+                            "name": "Alligator",
+                            "cap": 250,
+                            "bracket": 6,
+                            "ids": [
+                                "alligator_120"
+                            ]
+                        },
+                        {
+                            "name": "Banshee",
+                            "cap": 750,
+                            "bracket": 6,
+                            "ids": [
+                                "banshee_10"
+                            ]
+                        },
+                        {
+                            "name": "Bayou Sludge",
+                            "cap": 500,
+                            "bracket": 7,
+                            "ids": [
+                                "bayou_sludge_25"
+                            ]
+                        },
+                        {
+                            "name": "Dumpster Diver",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "dumpster_diver_15"
+                            ]
+                        },
+                        {
+                            "name": "Titanoboa",
+                            "cap": 50,
+                            "bracket": 8,
+                            "ids": [
+                                "titanoboa_240"
+                            ]
+                        },
+                        {
+                            "name": "Trash Gobbler",
+                            "cap": 1000,
+                            "bracket": 4,
+                            "ids": [
+                                "trash_gobbler_8"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "catacombs",
+            "name": "Catacombs",
+            "mobs": [
+                {
+                    "name": "Angry Archaeologist",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "diamond_guy_80",
+                        "diamond_guy_90",
+                        "diamond_guy_100",
+                        "diamond_guy_110",
+                        "diamond_guy_120",
+                        "diamond_guy_130",
+                        "diamond_guy_140",
+                        "diamond_guy_150",
+                        "diamond_guy_160",
+                        "diamond_guy_170",
+                        "master_diamond_guy_80",
+                        "master_diamond_guy_90",
+                        "master_diamond_guy_100",
+                        "master_diamond_guy_110",
+                        "master_diamond_guy_120",
+                        "master_diamond_guy_130",
+                        "master_diamond_guy_140",
+                        "master_diamond_guy_150",
+                        "master_diamond_guy_160",
+                        "master_diamond_guy_170"
+                    ]
+                },
+                {
+                    "name": "Bat",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "dungeon_secret_bat_1"
+                    ]
+                },
+                {
+                    "name": "Cellar Spider",
+                    "cap": 400,
+                    "bracket": 5,
+                    "ids": [
+                        "cellar_spider_45",
+                        "cellar_spider_65",
+                        "cellar_spider_75",
+                        "cellar_spider_85",
+                        "cellar_spider_95",
+                        "cellar_spider_105",
+                        "cellar_spider_115",
+                        "cellar_spider_125",
+                        "master_cellar_spider_45",
+                        "master_cellar_spider_65",
+                        "master_cellar_spider_75",
+                        "master_cellar_spider_85",
+                        "master_cellar_spider_95",
+                        "master_cellar_spider_105",
+                        "master_cellar_spider_115",
+                        "master_cellar_spider_125"
+                    ]
+                },
+                {
+                    "name": "Lonely Spider",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "lonely_spider_35",
+                        "lonely_spider_55",
+                        "lonely_spider_65",
+                        "lonely_spider_75",
+                        "lonely_spider_85",
+                        "lonely_spider_95",
+                        "lonely_spider_105",
+                        "lonely_spider_115",
+                        "master_lonely_spider_35",
+                        "master_lonely_spider_55",
+                        "master_lonely_spider_65",
+                        "master_lonely_spider_75",
+                        "master_lonely_spider_85",
+                        "master_lonely_spider_95",
+                        "master_lonely_spider_105",
+                        "master_lonely_spider_115"
+                    ]
+                },
+                {
+                    "name": "Crypt Dreadlord",
+                    "cap": 10000,
+                    "bracket": 5,
+                    "ids": [
+                        "crypt_dreadlord_47",
+                        "crypt_dreadlord_67",
+                        "crypt_dreadlord_77",
+                        "crypt_dreadlord_87",
+                        "crypt_dreadlord_97",
+                        "crypt_dreadlord_107",
+                        "crypt_dreadlord_117",
+                        "crypt_dreadlord_127",
+                        "master_crypt_dreadlord_47",
+                        "master_crypt_dreadlord_67",
+                        "master_crypt_dreadlord_77",
+                        "master_crypt_dreadlord_87",
+                        "master_crypt_dreadlord_97",
+                        "master_crypt_dreadlord_107",
+                        "master_crypt_dreadlord_117",
+                        "master_crypt_dreadlord_127"
+                    ]
+                },
+                {
+                    "name": "Crypt Lurker",
+                    "cap": 10000,
+                    "bracket": 2,
+                    "ids": [
+                        "crypt_lurker_41",
+                        "crypt_lurker_61",
+                        "crypt_lurker_71",
+                        "crypt_lurker_81",
+                        "crypt_lurker_91",
+                        "crypt_lurker_101",
+                        "crypt_lurker_111",
+                        "crypt_lurker_121",
+                        "master_crypt_lurker_41",
+                        "master_crypt_lurker_61",
+                        "master_crypt_lurker_71",
+                        "master_crypt_lurker_81",
+                        "master_crypt_lurker_91",
+                        "master_crypt_lurker_101",
+                        "master_crypt_lurker_111",
+                        "master_crypt_lurker_121"
+                    ]
+                },
+                {
+                    "name": "Crypt Souleater",
+                    "cap": 10000,
+                    "bracket": 5,
+                    "ids": [
+                        "crypt_souleater_45",
+                        "crypt_souleater_65",
+                        "crypt_souleater_75",
+                        "crypt_souleater_85",
+                        "crypt_souleater_95",
+                        "crypt_souleater_105",
+                        "crypt_souleater_115",
+                        "crypt_souleater_125",
+                        "master_crypt_souleater_45",
+                        "master_crypt_souleater_65",
+                        "master_crypt_souleater_75",
+                        "master_crypt_souleater_85",
+                        "master_crypt_souleater_95",
+                        "master_crypt_souleater_105",
+                        "master_crypt_souleater_115",
+                        "master_crypt_souleater_125"
+                    ]
+                },
+                {
+                    "name": "Fels",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "tentaclees_90",
+                        "tentaclees_100",
+                        "tentaclees_110",
+                        "master_tentaclees_90",
+                        "master_tentaclees_100",
+                        "master_tentaclees_110"
+                    ]
+                },
+                {
+                    "name": "Golem",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "sadan_golem_1",
+                        "master_sadan_golem_1"
+                    ]
+                },
+                {
+                    "name": "King Midas",
+                    "cap": 500,
+                    "bracket": 7,
+                    "ids": [
+                        "king_midas_130",
+                        "king_midas_140",
+                        "king_midas_150",
+                        "king_midas_160",
+                        "king_midas_170",
+                        "master_king_midas_130",
+                        "master_king_midas_140",
+                        "master_king_midas_150",
+                        "master_king_midas_160",
+                        "master_king_midas_170"
+                    ]
+                },
+                {
+                    "name": "Lost Adventurer",
+                    "cap": 3000,
+                    "bracket": 7,
+                    "ids": [
+                        "lost_adventurer_80",
+                        "lost_adventurer_81",
+                        "lost_adventurer_82",
+                        "lost_adventurer_83",
+                        "lost_adventurer_85",
+                        "lost_adventurer_86",
+                        "lost_adventurer_87",
+                        "lost_adventurer_88",
+                        "lost_adventurer_90",
+                        "lost_adventurer_91",
+                        "lost_adventurer_92",
+                        "lost_adventurer_93",
+                        "lost_adventurer_100",
+                        "lost_adventurer_101",
+                        "lost_adventurer_102",
+                        "lost_adventurer_103",
+                        "lost_adventurer_110",
+                        "lost_adventurer_111",
+                        "lost_adventurer_112",
+                        "lost_adventurer_113",
+                        "lost_adventurer_120",
+                        "lost_adventurer_121",
+                        "lost_adventurer_122",
+                        "lost_adventurer_123",
+                        "lost_adventurer_130",
+                        "lost_adventurer_131",
+                        "lost_adventurer_132",
+                        "lost_adventurer_133",
+                        "lost_adventurer_134",
+                        "lost_adventurer_135",
+                        "lost_adventurer_140",
+                        "lost_adventurer_141",
+                        "lost_adventurer_142",
+                        "lost_adventurer_143",
+                        "lost_adventurer_144",
+                        "lost_adventurer_150",
+                        "lost_adventurer_151",
+                        "lost_adventurer_152",
+                        "lost_adventurer_153",
+                        "lost_adventurer_154",
+                        "lost_adventurer_160",
+                        "lost_adventurer_161",
+                        "lost_adventurer_162",
+                        "lost_adventurer_163",
+                        "lost_adventurer_164",
+                        "master_lost_adventurer_80",
+                        "master_lost_adventurer_81",
+                        "master_lost_adventurer_82",
+                        "master_lost_adventurer_83",
+                        "master_lost_adventurer_85",
+                        "master_lost_adventurer_86",
+                        "master_lost_adventurer_87",
+                        "master_lost_adventurer_88",
+                        "master_lost_adventurer_90",
+                        "master_lost_adventurer_91",
+                        "master_lost_adventurer_92",
+                        "master_lost_adventurer_93",
+                        "master_lost_adventurer_100",
+                        "master_lost_adventurer_101",
+                        "master_lost_adventurer_102",
+                        "master_lost_adventurer_103",
+                        "master_lost_adventurer_110",
+                        "master_lost_adventurer_111",
+                        "master_lost_adventurer_112",
+                        "master_lost_adventurer_113",
+                        "master_lost_adventurer_120",
+                        "master_lost_adventurer_121",
+                        "master_lost_adventurer_122",
+                        "master_lost_adventurer_123",
+                        "master_lost_adventurer_130",
+                        "master_lost_adventurer_131",
+                        "master_lost_adventurer_132",
+                        "master_lost_adventurer_133",
+                        "master_lost_adventurer_134",
+                        "master_lost_adventurer_135",
+                        "master_lost_adventurer_140",
+                        "master_lost_adventurer_141",
+                        "master_lost_adventurer_142",
+                        "master_lost_adventurer_143",
+                        "master_lost_adventurer_144",
+                        "master_lost_adventurer_150",
+                        "master_lost_adventurer_151",
+                        "master_lost_adventurer_152",
+                        "master_lost_adventurer_153",
+                        "master_lost_adventurer_154",
+                        "master_lost_adventurer_160",
+                        "master_lost_adventurer_161",
+                        "master_lost_adventurer_162",
+                        "master_lost_adventurer_163",
+                        "master_lost_adventurer_164"
+                    ]
+                },
+                {
+                    "name": "Mimic",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "mimic_115",
+                        "mimic_125",
+                        "master_mimic_115",
+                        "master_mimic_125"
+                    ]
+                },
+                {
+                    "name": "Scared Skeleton",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "scared_skeleton_42",
+                        "scared_skeleton_62",
+                        "scared_skeleton_72",
+                        "master_scared_skeleton_42",
+                        "master_scared_skeleton_62",
+                        "master_scared_skeleton_72"
+                    ]
+                },
+                {
+                    "name": "Shadow Assassin",
+                    "cap": 3000,
+                    "bracket": 7,
+                    "ids": [
+                        "shadow_assassin_120",
+                        "shadow_assassin_130",
+                        "shadow_assassin_140",
+                        "shadow_assassin_150",
+                        "shadow_assassin_160",
+                        "shadow_assassin_170",
+                        "shadow_assassin_171",
+                        "master_shadow_assassin_120",
+                        "master_shadow_assassin_130",
+                        "master_shadow_assassin_140",
+                        "master_shadow_assassin_150",
+                        "master_shadow_assassin_160",
+                        "master_shadow_assassin_170",
+                        "master_shadow_assassin_171"
+                    ]
+                },
+                {
+                    "name": "Skeleton Grunt",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "skeleton_grunt_40",
+                        "skeleton_grunt_60",
+                        "skeleton_grunt_70",
+                        "skeleton_grunt_80",
+                        "master_skeleton_grunt_40",
+                        "master_skeleton_grunt_60",
+                        "master_skeleton_grunt_70",
+                        "master_skeleton_grunt_80"
+                    ]
+                },
+                {
+                    "name": "Skeleton Lord",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "skeleton_lord_150",
+                        "master_skeleton_lord_150"
+                    ]
+                },
+                {
+                    "name": "Skeleton Master",
+                    "cap": 10000,
+                    "bracket": 5,
+                    "ids": [
+                        "skeleton_master_48",
+                        "skeleton_master_68",
+                        "skeleton_master_78",
+                        "skeleton_master_88",
+                        "skeleton_master_98",
+                        "skeleton_master_108",
+                        "skeleton_master_118",
+                        "skeleton_master_128",
+                        "master_skeleton_master_48",
+                        "master_skeleton_master_68",
+                        "master_skeleton_master_78",
+                        "master_skeleton_master_88",
+                        "master_skeleton_master_98",
+                        "master_skeleton_master_108",
+                        "master_skeleton_master_118",
+                        "master_skeleton_master_128"
+                    ]
+                },
+                {
+                    "name": "Skeleton Soldier",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "skeleton_soldier_46",
+                        "skeleton_soldier_66",
+                        "skeleton_soldier_76",
+                        "skeleton_soldier_86",
+                        "skeleton_soldier_96",
+                        "skeleton_soldier_106",
+                        "skeleton_soldier_116",
+                        "skeleton_soldier_126",
+                        "master_skeleton_soldier_46",
+                        "master_skeleton_soldier_66",
+                        "master_skeleton_soldier_76",
+                        "master_skeleton_soldier_86",
+                        "master_skeleton_soldier_96",
+                        "master_skeleton_soldier_106",
+                        "master_skeleton_soldier_116",
+                        "master_skeleton_soldier_126"
+                    ]
+                },
+                {
+                    "name": "Skeletor",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "skeletor_80",
+                        "skeletor_90",
+                        "skeletor_100",
+                        "skeletor_101",
+                        "skeletor_110",
+                        "skeletor_120",
+                        "skeletor_prime_100",
+                        "skeletor_prime_110",
+                        "skeletor_prime_120",
+                        "master_skeletor_80",
+                        "master_skeletor_90",
+                        "master_skeletor_100",
+                        "master_skeletor_101",
+                        "master_skeletor_110",
+                        "master_skeletor_120",
+                        "master_skeletor_prime_100",
+                        "master_skeletor_prime_110",
+                        "master_skeletor_prime_120"
+                    ]
+                },
+                {
+                    "name": "Sniper",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "sniper_skeleton_43",
+                        "sniper_skeleton_63",
+                        "sniper_skeleton_73",
+                        "sniper_skeleton_83",
+                        "sniper_skeleton_93",
+                        "sniper_skeleton_103",
+                        "sniper_skeleton_113",
+                        "sniper_skeleton_123",
+                        "master_sniper_skeleton_43",
+                        "master_sniper_skeleton_63",
+                        "master_sniper_skeleton_73",
+                        "master_sniper_skeleton_83",
+                        "master_sniper_skeleton_93",
+                        "master_sniper_skeleton_103",
+                        "master_sniper_skeleton_113",
+                        "master_sniper_skeleton_123"
+                    ]
+                },
+                {
+                    "name": "Super Archer",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "super_archer_90",
+                        "super_archer_100",
+                        "super_archer_110",
+                        "super_archer_120",
+                        "master_super_archer_90",
+                        "master_super_archer_100",
+                        "master_super_archer_110",
+                        "master_super_archer_120"
+                    ]
+                },
+                {
+                    "name": "Super Tank Zombie",
+                    "cap": 10000,
+                    "bracket": 2,
+                    "ids": [
+                        "super_tank_zombie_90",
+                        "super_tank_zombie_100",
+                        "super_tank_zombie_110",
+                        "super_tank_zombie_120",
+                        "master_super_tank_zombie_90",
+                        "master_super_tank_zombie_100",
+                        "master_super_tank_zombie_110",
+                        "master_super_tank_zombie_120"
+                    ]
+                },
+                {
+                    "name": "Tank Zombie",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "crypt_tank_zombie_40",
+                        "crypt_tank_zombie_60",
+                        "crypt_tank_zombie_70",
+                        "crypt_tank_zombie_80",
+                        "crypt_tank_zombie_90",
+                        "master_crypt_tank_zombie_40",
+                        "master_crypt_tank_zombie_60",
+                        "master_crypt_tank_zombie_70",
+                        "master_crypt_tank_zombie_80",
+                        "master_crypt_tank_zombie_90"
+                    ]
+                },
+                {
+                    "name": "Terracotta",
+                    "cap": 10000,
+                    "bracket": 2,
+                    "ids": [
+                        "sadan_statue_1",
+                        "master_sadan_statue_1"
+                    ]
+                },
+                {
+                    "name": "Undead",
+                    "cap": 10000,
+                    "bracket": 2,
+                    "ids": [
+                        "watcher_summon_undead_1",
+                        "watcher_summon_undead_2",
+                        "watcher_summon_undead_3",
+                        "watcher_summon_undead_4",
+                        "watcher_summon_undead_5",
+                        "watcher_summon_undead_6",
+                        "watcher_summon_undead_7",
+                        "watcher_summon_undead_8",
+                        "master_watcher_summon_undead_1",
+                        "master_watcher_summon_undead_2",
+                        "master_watcher_summon_undead_3",
+                        "master_watcher_summon_undead_4",
+                        "master_watcher_summon_undead_5",
+                        "master_watcher_summon_undead_6",
+                        "master_watcher_summon_undead_7",
+                        "master_watcher_summon_undead_8"
+                    ]
+                },
+                {
+                    "name": "Undead Skeleton",
+                    "cap": 10000,
+                    "bracket": 5,
+                    "ids": [
+                        "dungeon_respawning_skeleton_40",
+                        "dungeon_respawning_skeleton_skull_40",
+                        "dungeon_respawning_skeleton_60",
+                        "dungeon_respawning_skeleton_70",
+                        "dungeon_respawning_skeleton_80",
+                        "dungeon_respawning_skeleton_90",
+                        "dungeon_respawning_skeleton_100",
+                        "dungeon_respawning_skeleton_110",
+                        "dungeon_respawning_skeleton_120",
+                        "master_dungeon_respawning_skeleton_40",
+                        "master_dungeon_respawning_skeleton_60",
+                        "master_dungeon_respawning_skeleton_70",
+                        "master_dungeon_respawning_skeleton_80",
+                        "master_dungeon_respawning_skeleton_90",
+                        "master_dungeon_respawning_skeleton_100",
+                        "master_dungeon_respawning_skeleton_110",
+                        "master_dungeon_respawning_skeleton_120"
+                    ]
+                },
+                {
+                    "name": "Wither Guard",
+                    "cap": 10000,
+                    "bracket": 5,
+                    "ids": [
+                        "wither_guard_100",
+                        "master_wither_guard_100"
+                    ]
+                },
+                {
+                    "name": "Wither Husk",
+                    "cap": 10000,
+                    "bracket": 5,
+                    "ids": [
+                        "master_wither_husk_100"
+                    ]
+                },
+                {
+                    "name": "Wither Miner",
+                    "cap": 25000,
+                    "bracket": 4,
+                    "ids": [
+                        "wither_miner_100",
+                        "master_wither_miner_100"
+                    ]
+                },
+                {
+                    "name": "Withermancer",
+                    "cap": 10000,
+                    "bracket": 5,
+                    "ids": [
+                        "crypt_witherskeleton_90",
+                        "crypt_witherskeleton_100",
+                        "crypt_witherskeleton_110",
+                        "crypt_witherskeleton_120",
+                        "master_crypt_witherskeleton_90",
+                        "master_crypt_witherskeleton_100",
+                        "master_crypt_witherskeleton_110",
+                        "master_crypt_witherskeleton_120"
+                    ]
+                },
+                {
+                    "name": "Zombie Commander",
+                    "cap": 3000,
+                    "bracket": 4,
+                    "ids": [
+                        "zombie_commander_110",
+                        "zombie_commander_120",
+                        "master_zombie_commander_110",
+                        "master_zombie_commander_120"
+                    ]
+                },
+                {
+                    "name": "Zombie Grunt",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "zombie_grunt_40",
+                        "zombie_grunt_60",
+                        "zombie_grunt_70",
+                        "zombie_grunt_80",
+                        "master_zombie_grunt_40",
+                        "master_zombie_grunt_60",
+                        "master_zombie_grunt_70",
+                        "master_zombie_grunt_80"
+                    ]
+                },
+                {
+                    "name": "Zombie Knight",
+                    "cap": 4000,
+                    "bracket": 3,
+                    "ids": [
+                        "zombie_knight_86",
+                        "zombie_knight_96",
+                        "zombie_knight_106",
+                        "zombie_knight_116",
+                        "zombie_knight_126",
+                        "master_zombie_knight_86",
+                        "master_zombie_knight_96",
+                        "master_zombie_knight_106",
+                        "master_zombie_knight_116",
+                        "master_zombie_knight_126"
+                    ]
+                },
+                {
+                    "name": "Zombie Lord",
+                    "cap": 1000,
+                    "bracket": 5,
+                    "ids": [
+                        "zombie_lord_150",
+                        "master_zombie_lord_150"
+                    ]
+                },
+                {
+                    "name": "Zombie Soldier",
+                    "cap": 10000,
+                    "bracket": 3,
+                    "ids": [
+                        "zombie_soldier_83",
+                        "zombie_soldier_93",
+                        "zombie_soldier_103",
+                        "zombie_soldier_113",
+                        "zombie_soldier_123",
+                        "master_zombie_soldier_83",
+                        "master_zombie_soldier_93",
+                        "master_zombie_soldier_103",
+                        "master_zombie_soldier_113",
+                        "master_zombie_soldier_123"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "garden",
+            "name": "Garden",
+            "mobs": [
+                {
+                    "name": "Beetle",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_beetle_1"
+                    ]
+                },
+                {
+                    "name": "Cricket",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_cricket_1"
+                    ]
+                },
+                {
+                    "name": "Earthworm",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_worm_1"
+                    ]
+                },
+                {
+                    "name": "Dragonfly",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_dragonfly_1"
+                    ]
+                },
+                {
+                    "name": "Field Mouse",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "pest_mouse_1"
+                    ]
+                },
+                {
+                    "name": "Fly",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_fly_1"
+                    ]
+                },
+                {
+                    "name": "Locust",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_locust_1"
+                    ]
+                },
+                {
+                    "name": "Lunar Moth",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "pest_lunar_moth_1"
+                    ]
+                },
+                {
+                    "name": "Mite",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_mite_1"
+                    ]
+                },
+                {
+                    "name": "Mosquito",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_mosquito_1"
+                    ]
+                },
+                {
+                    "name": "Moth",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_moth_1"
+                    ]
+                },
+                {
+                    "name": "Praying Mantis",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_praying_mantis_1"
+                    ]
+                },
+                {
+                    "name": "Firefly",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_firefly_1"
+                    ]
+                },
+                {
+                    "name": "Rat",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_rat_1"
+                    ]
+                },
+                {
+                    "name": "Slug",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "pest_slug_1"
+                    ]
+                },
+                {
+                    "name": "Timestalk Clone",
+                    "cap": 20,
+                    "bracket": 7,
+                    "ids": [
+                        "timestalk_clone_100"
+                    ]
+                },
+                {
+                    "name": "Zombuddy",
+                    "cap": 100,
+                    "bracket": 7,
+                    "ids": [
+                        "zombuddy_1"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "lotus_atoll",
+            "name": "Lotus Atoll",
+            "mobs": [
+                {
+                    "name": "Atoll Croaker",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "atoll_croaker_45"
+                    ]
+                },
+                {
+                    "name": "Drowned Captain",
+                    "cap": 500,
+                    "bracket": 7,
+                    "ids": [
+                        "drowned_captain_74"
+                    ]
+                },
+                {
+                    "name": "Flipflopper",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "flip_flopper_10"
+                    ]
+                },
+                {
+                    "name": "Frog Prince",
+                    "cap": 50,
+                    "bracket": 8,
+                    "ids": [
+                        "frog_prince_132"
+                    ]
+                },
+                {
+                    "name": "Lotum",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "lotus_jumping_frog_5"
+                    ]
+                },
+                {
+                    "name": "Lotus Guardian",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "lotus_guardian_55"
+                    ]
+                },
+                {
+                    "name": "Lotusfish",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "lotus_fish_1"
+                    ]
+                },
+                {
+                    "name": "Puddle Jumper",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "puddle_jumper_85"
+                    ]
+                },
+                {
+                    "name": "Seashine",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "sea_shine_12"
+                    ]
+                },
+                {
+                    "name": "Tewtil",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "tewtil_10"
+                    ]
+                },
+                {
+                    "name": "gorF",
+                    "cap": 750,
+                    "bracket": 6,
+                    "ids": [
+                        "gorf_65"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "foraging_3",
+            "name": "Torrhus Canyon",
+            "mobs": [
+                {
+                    "name": "Ant",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "ant_32"
+                    ]
+                },
+                {
+                    "name": "Beeheemoth",
+                    "cap": 50,
+                    "bracket": 4,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "beeheemoth_158"
+                    ]
+                },
+                {
+                    "name": "Blue Jay",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "blue_jay_9"
+                    ]
+                },
+                {
+                    "name": "Brineling",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "brineling_58"
+                    ]
+                },
+                {
+                    "name": "Bunbun",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "bunbun_4"
+                    ]
+                },
+                {
+                    "name": "Drybark",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "drybark_80"
+                    ]
+                },
+                {
+                    "name": "Dustybit",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "dustybit_9"
+                    ]
+                },
+                {
+                    "name": "Ember",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "ember_4"
+                    ]
+                },
+                {
+                    "name": "Firefox",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "firefox_32"
+                    ]
+                },
+                {
+                    "name": "Giant Isopod",
+                    "cap": 50,
+                    "bracket": 8,
+                    "ids": [
+                        "giant_isopod_186"
+                    ]
+                },
+                {
+                    "name": "Grizzly Bear",
+                    "cap": 25,
+                    "bracket": 5,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "grizzly_bear_101"
+                    ]
+                },
+                {
+                    "name": "Groundhog",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "groundhog_42"
+                    ]
+                },
+                {
+                    "name": "Haggard",
+                    "cap": 1000,
+                    "bracket": 4,
+                    "ids": [
+                        "haggard_44"
+                    ]
+                },
+                {
+                    "name": "Hideonsun",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "hideonsun_24"
+                    ]
+                },
+                {
+                    "name": "Hivethief",
+                    "cap": 50,
+                    "bracket": 4,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "hivethief_80"
+                    ]
+                },
+                {
+                    "name": "Honeybuzz",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "honeybuzz_9"
+                    ]
+                },
+                {
+                    "name": "Mountain Goat",
+                    "cap": 50,
+                    "bracket": 4,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "mountain_goat_55"
+                    ]
+                },
+                {
+                    "name": "Pangolin",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "pangolin_14"
+                    ]
+                },
+                {
+                    "name": "Parched",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "parched_58"
+                    ]
+                },
+                {
+                    "name": "Pollendart",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "pollendart_24"
+                    ]
+                },
+                {
+                    "name": "Puck",
+                    "cap": 75,
+                    "bracket": 3,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "puck_58"
+                    ]
+                },
+                {
+                    "name": "Queen Ant",
+                    "cap": 50,
+                    "bracket": 2,
+                    "ids": [
+                        "queen_ant_69"
+                    ]
+                },
+                {
+                    "name": "Sepialot",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "sepialot_9",
+                        "goldolot_13"
+                    ]
+                },
+                {
+                    "name": "Silkbreeze",
+                    "cap": 250,
+                    "bracket": 6,
+                    "ids": [
+                        "silkbreeze_105"
+                    ]
+                },
+                {
+                    "name": "Solar",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "solar_2"
+                    ]
+                },
+                {
+                    "name": "Sprawl",
+                    "cap": 750,
+                    "bracket": 6,
+                    "ids": [
+                        "sprawl_71"
+                    ]
+                },
+                {
+                    "name": "Tiki",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "sneaky_tiki_71",
+                        "shrieky_tiki_71",
+                        "cheeky_tiki_71"
+                    ]
+                },
+                {
+                    "name": "Timil",
+                    "cap": 125,
+                    "bracket": 1,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "timil_1"
+                    ]
+                },
+                {
+                    "name": "Torrid",
+                    "cap": 500,
+                    "bracket": 7,
+                    "ids": [
+                        "torrid_85"
+                    ]
+                },
+                {
+                    "name": "Water Snake",
+                    "cap": 100,
+                    "bracket": 2,
+                    "bracketType": "CRITTERS",
+                    "ids": [
+                        "water_snake_35"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "safari",
+            "name": "Critter Safari",
+            "subcategories": [
+                {
+                    "id": "cavern_biome",
+                    "name": "Cavern Biome",
+                    "mobs": [
+                        {
+                            "name": "Cavernfish",
+                            "cap": 125,
+                            "bracket": 1,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "cavernfish_1"
+                            ]
+                        },
+                        {
+                            "name": "Chuckwalla",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "chuckwalla_1"
+                            ]
+                        },
+                        {
+                            "name": "Driftling",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "driftling_1"
+                            ]
+                        },
+                        {
+                            "name": "Flitter",
+                            "cap": 125,
+                            "bracket": 1,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "flitter_1"
+                            ]
+                        },
+                        {
+                            "name": "Gemzie",
+                            "cap": 50,
+                            "bracket": 4,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "gemzie_1"
+                            ]
+                        },
+                        {
+                            "name": "Rockmite",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "rockmite_1"
+                            ]
+                        },
+                        {
+                            "name": "Scrappy",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "scrappy_1"
+                            ]
+                        },
+                        {
+                            "name": "Shyworm",
+                            "cap": 125,
+                            "bracket": 1,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "shyworm_1"
+                            ]
+                        },
+                        {
+                            "name": "Snoozle",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "snoozle_1"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "forest_biome",
+                    "name": "Forest Biome",
+                    "mobs": [
+                        {
+                            "name": "Bluebird",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "bluebird_1"
+                            ]
+                        },
+                        {
+                            "name": "Fluffling",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "fluffling_1"
+                            ]
+                        },
+                        {
+                            "name": "Foxtrot",
+                            "cap": 125,
+                            "bracket": 1,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "foxtrot_1"
+                            ]
+                        },
+                        {
+                            "name": "Hideonfloor",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "hideonfloor_1"
+                            ]
+                        },
+                        {
+                            "name": "Honeybug",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "honeybug_1"
+                            ]
+                        },
+                        {
+                            "name": "Macaw",
+                            "cap": 25,
+                            "bracket": 5,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "macaw_1"
+                            ]
+                        },
+                        {
+                            "name": "Parakeet",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "parakeet_1"
+                            ]
+                        },
+                        {
+                            "name": "Treefrog",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "treefrog_1"
+                            ]
+                        },
+                        {
+                            "name": "Woodchucker",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "woodchucker_1"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "haunted_biome",
+                    "name": "Haunted Biome",
+                    "mobs": [
+                        {
+                            "name": "Areita",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "areita_1"
+                            ]
+                        },
+                        {
+                            "name": "Bloodbat",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "bloodbat_1"
+                            ]
+                        },
+                        {
+                            "name": "Doomspiral",
+                            "cap": 25,
+                            "bracket": 5,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "doomspiral_1"
+                            ]
+                        },
+                        {
+                            "name": "Duplico",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "duplico_1"
+                            ]
+                        },
+                        {
+                            "name": "Gazer",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "gazer_1"
+                            ]
+                        },
+                        {
+                            "name": "Gimmiegold",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "gimmiegold_1"
+                            ]
+                        },
+                        {
+                            "name": "Hideonwall",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "hideonwall_1"
+                            ]
+                        },
+                        {
+                            "name": "Hideyho",
+                            "cap": 50,
+                            "bracket": 4,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "hideyho_1"
+                            ]
+                        },
+                        {
+                            "name": "Litterbug",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "litterbug_1"
+                            ]
+                        },
+                        {
+                            "name": "Solsnatcher",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "solsnatcher_1"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "icy_biome",
+                    "name": "Icy Biome",
+                    "mobs": [
+                        {
+                            "name": "Billygoat",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "billygoat_1"
+                            ]
+                        },
+                        {
+                            "name": "Mantis Shrimp",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "mantis_shrimp_1"
+                            ]
+                        },
+                        {
+                            "name": "Nozzlenose",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "nozzlenose_1"
+                            ]
+                        },
+                        {
+                            "name": "Polaris",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "polaris_1"
+                            ]
+                        },
+                        {
+                            "name": "Shuddersquid",
+                            "cap": 100,
+                            "bracket": 2,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "shuddersquid_1"
+                            ]
+                        },
+                        {
+                            "name": "Strongarm",
+                            "cap": 125,
+                            "bracket": 1,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "strongarm_1"
+                            ]
+                        },
+                        {
+                            "name": "Tepid",
+                            "cap": 125,
+                            "bracket": 1,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "tepid_1"
+                            ]
+                        },
+                        {
+                            "name": "Troodon",
+                            "cap": 75,
+                            "bracket": 3,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "troodon_1"
+                            ]
+                        },
+                        {
+                            "name": "Wumpa",
+                            "cap": 25,
+                            "bracket": 5,
+                            "bracketType": "CRITTERS",
+                            "ids": [
+                                "wumpa_1"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

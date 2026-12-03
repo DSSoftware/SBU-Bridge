@@ -25,24 +25,42 @@ const RGBA_COLOR = {
     f: 'rgba(255,255,255,1)'
 };
 
+function splitSegments(line) {
+    const segments = line.split('\u00A7');
+    if (segments[0].length == 0) segments.shift();
+    return segments;
+}
+
+function setSegmentFont(ctx, segment, monospace) {
+    if (monospace) {
+        ctx.font = '24px Monocraft';
+    } else if (segment.startsWith('l')) {
+        ctx.font = '24px MinecraftBold, MinecraftUnicode';
+    } else if (segment.startsWith('o')) {
+        ctx.font = '24px MinecraftItalic, MinecraftUnicode';
+    } else {
+        ctx.font = '24px Minecraft, MinecraftUnicode';
+    }
+}
+
 async function getCanvasWidthAndHeight(lore, monospace = false) {
     const canvas = Canvas.createCanvas(1, 1);
     const ctx = canvas.getContext('2d');
-    ctx.font = '24px Minecraft';
-    if (monospace) {
-        ctx.font = '24px Monocraft';
-    }
 
     let highestWidth = 0;
     if (!lore) return;
     for (let i = 0; i < lore.length; i++) {
-        const width = ctx.measureText(lore[i].replace(/\u00A7[0-9A-FK-OR]/gi, '')).width;
+        let width = 0;
+        for (const segment of splitSegments(lore[i])) {
+            setSegmentFont(ctx, segment, monospace);
+            width += ctx.measureText(segment.substring(1)).width;
+        }
         if (width > highestWidth) {
             highestWidth = width;
         }
     }
 
-    return { height: lore.length * 24 + 15, width: highestWidth + 20 };
+    return { height: lore.length * 24 + 15, width: Math.ceil(highestWidth) + 20 };
 }
 
 async function renderLore(itemName, lore, monospace = false) {
@@ -69,23 +87,10 @@ async function renderLore(itemName, lore, monospace = false) {
     // TEXT
     for (const [index, item] of Object.entries(lore)) {
         let width = 10;
-        const splitItem = item.split('§');
-        if (splitItem[0].length == 0) splitItem.shift();
 
-        for (const toRenderItem of splitItem) {
+        for (const toRenderItem of splitSegments(item)) {
             ctx.fillStyle = RGBA_COLOR[toRenderItem[0]];
-
-            if (toRenderItem.startsWith('l')) {
-                ctx.font = '24px MinecraftBold, MinecraftUnicode';
-            } else if (toRenderItem.startsWith('o')) {
-                ctx.font = '24px MinecraftItalic, MinecraftUnicode';
-            } else {
-                ctx.font = '24px Minecraft, MinecraftUnicode';
-            }
-
-            if (monospace) {
-                ctx.font = '24px Monocraft';
-            }
+            setSegmentFont(ctx, toRenderItem, monospace);
 
             ctx.fillText(toRenderItem.substring(1), width, index * 24 + 29);
             width += ctx.measureText(toRenderItem.substring(1)).width;

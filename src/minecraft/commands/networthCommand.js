@@ -1,6 +1,6 @@
 const minecraftCommand = require('../../contracts/minecraftCommand.js');
 const { getLatestProfile } = require('../../../API/functions/getLatestProfile.js');
-const { getNetworth } = require('../../../API/utils/skykings.js');
+const { getProfileNetworth } = require('../../../API/stats/networth.js');
 const { formatNumber, formatUsername } = require('../../contracts/helperFunctions.js');
 const { getUsername } = require('../../contracts/API/PlayerDBAPI.js');
 const Logger = require('#root/src/Logger.js');
@@ -11,7 +11,7 @@ class NetWorthCommand extends minecraftCommand {
 
         this.name = 'networth';
         this.aliases = ['nw'];
-        this.description = 'Networth of specified user.';
+        this.description = 'Networth of specified user on their selected profile.';
         this.options = [
             {
                 name: 'username',
@@ -25,37 +25,30 @@ class NetWorthCommand extends minecraftCommand {
         try {
             username = this.getArgs(message)[0] || username;
 
-            const data = await getLatestProfile(username);
+            const data = await getLatestProfile(username, { museum: true });
+            const nw = await getProfileNetworth(data.profileData, data.uuid, { museumMembers: data.museumData });
 
-            const profile = await getNetworth(
-                {
-                    profiles: data.profiles
-                },
-                data.uuid,
-                {
-                    profileName: data.profileData?.cute_name,
-                    top: 25,
-                    includeBank: true,
-                    includeAllEntries: false
-                }
-            );
-            const displayUsername = await getUsername(data.uuid);
-            username = formatUsername(displayUsername ?? username, profile.profile?.mode);
+            const realName = (await getUsername(data.uuid)) ?? username;
+            const displayName = formatUsername(realName, data.profileData?.game_mode);
 
-            const totals = profile.totals ?? {};
-            const networth = formatNumber(totals.networth ?? 0);
-            const purse = formatNumber(totals.purse ?? 0);
-            const bank = formatNumber((totals.bank ?? 0) + (totals.coop_bank ?? 0));
-            const itemsValue = formatNumber((totals.items_value ?? 0) - totals.pets_value ?? 0);
-            const petsValue = formatNumber(totals.pets_value ?? 0);
-            const profileName = profile.profile?.name ?? data.profileData?.cute_name ?? 'Unknown';
+            if (nw.noInventory) {
+                return this.send(`/${channel} ${displayName} has their Inventory API turned off!`);
+            }
+
+            const bank =
+                nw.personalBank === null
+                    ? formatNumber(nw.coopBank ?? 0)
+                    : `${formatNumber(nw.coopBank ?? 0)} / ${formatNumber(nw.personalBank)}`;
+            const museum = nw.museum === null ? 'N/A' : formatNumber(nw.museum);
 
             this.send(
-                `/${channel} ${username}'s Networth is ${networth} | Purse: ${purse} | Bank: ${bank} | Items: ${itemsValue} | Pets: ${petsValue} | Profile: ${profileName}`
+                `/${channel} ${displayName}'s Networth: ${formatNumber(nw.networth)} (Unsoulbound: ${formatNumber(
+                    nw.unsoulboundNetworth
+                )}) | Purse: ${formatNumber(nw.purse)} | Bank: ${bank} | Pets: ${formatNumber(nw.pets)} | Museum: ${museum} | Profile: ${data.profileData?.cute_name ?? 'Unknown'}`
             );
         } catch (error) {
             Logger.warnMessage(error);
-            this.send(`/${channel} [ERROR] ${error.message ?? error}`);
+            this.send(`/${channel} [ERROR] ${error?.message ?? error}`);
         }
     }
 }

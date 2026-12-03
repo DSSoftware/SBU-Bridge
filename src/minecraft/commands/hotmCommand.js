@@ -1,11 +1,13 @@
 const minecraftCommand = require('../../contracts/minecraftCommand.js');
 const { formatUsername } = require('../../contracts/helperFunctions.js');
 const { getLatestProfile } = require('../../../API/functions/getLatestProfile.js');
+const { getUsername } = require('../../contracts/API/PlayerDBAPI.js');
+const { getHeartTree } = require('../../../API/stats/heartTree.js');
+const { buildHeartTreeHeader, shortCurrencies } = require('../other/heartTreeLore.js');
+const { renderHeartTree } = require('../../contracts/renderHeartTree.js');
+const { uploadImage } = require('../../contracts/API/imgurAPI.js');
+const config = require('#root/config.js').getConfig();
 const Logger = require('#root/src/Logger.js');
-
-function formatNumber(x) {
-    return x.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ',');
-}
 
 class HotmCommand extends minecraftCommand {
     constructor(minecraft) {
@@ -13,7 +15,7 @@ class HotmCommand extends minecraftCommand {
 
         this.name = 'hotm';
         this.aliases = ['heart', 'mining'];
-        this.description = "Shows player's HOTM stats.";
+        this.description = "Shows player's Heart of the Mountain (image in Discord).";
         this.options = [
             {
                 name: 'username',
@@ -23,83 +25,39 @@ class HotmCommand extends minecraftCommand {
         ];
     }
 
-    async getHOTMLevel(experience) {
-        const HOTM_XP = {
-            1: 0,
-            2: 3000,
-            3: 9000,
-            4: 25000,
-            5: 60000,
-            6: 100000,
-            7: 150000,
-            8: 210000,
-            9: 290000,
-            10: 400000
-        };
-
-        let left_exp = experience;
-
-        let level = 0;
-        let xp_remaining = 0;
-        let xp_to_next = 0;
-        let next_level = null;
-
-        for (let level_info of Object.entries(HOTM_XP)) {
-            let hotm_level = level_info[0];
-            let hotm_exp = level_info[1];
-
-            if (left_exp >= hotm_exp) {
-                left_exp -= hotm_exp;
-                level = hotm_level;
-            } else {
-                xp_remaining = left_exp;
-                next_level = hotm_level;
-                xp_to_next = hotm_exp;
-                break;
-            }
-        }
-
-        return {
-            level: level,
-            next_level: next_level,
-            xp_left: xp_remaining,
-            xp_to_next: xp_to_next
-        };
-    }
-
     async onCommand(username, message, channel = 'gc') {
         try {
             username = this.getArgs(message)[0] || username;
 
             const data = await getLatestProfile(username);
+            username = formatUsername((await getUsername(data.uuid)) ?? username, data.profileData?.game_mode);
 
-            username = formatUsername(username, data.profileData?.game_mode);
-
-            let hotm_xp = data?.v2?.profile?.skill_tree.experience.mining;
-            let hotm_level_data = await this.getHOTMLevel(hotm_xp);
-
-            let cotm = data?.v2?.profile?.skill_tree.nodes.mining.core_of_the_mountain;
-
-            let mithril_powder = data?.v2?.profile?.mining_core?.powder_mithril ?? 0;
-            let gemstone_powder = data?.v2?.profile?.mining_core?.powder_gemstone ?? 0;
-            let glacite_powder = data?.v2?.profile?.mining_core?.powder_glacite ?? 0;
-
-            mithril_powder = formatNumber(mithril_powder);
-            gemstone_powder = formatNumber(gemstone_powder);
-            glacite_powder = formatNumber(glacite_powder);
-
-            let xp_left = `(${formatNumber(hotm_level_data?.xp_left)} / ${formatNumber(hotm_level_data?.xp_to_next)} EXP | Total: ${formatNumber(hotm_xp)} EXP)`;
-            if(hotm_level_data?.next_level == null){
-                xp_left = "(MAX)";
+            const tree = getHeartTree(data.profile, 'hotm');
+            if (tree === null) {
+                return this.send(`/${channel} ${username} hasn't unlocked the Heart of the Mountain.`);
             }
 
-            let nucleus_runs = data?.v2?.profile?.leveling.completions.NUCLEUS_RUNS;
-            this.send(
-                `/${channel} ${username} HOTM Level: ${hotm_level_data?.level} ${xp_left} | COTM: ${cotm} | Powder: ${mithril_powder} Mithril | ${gemstone_powder} Gemstone | ${glacite_powder} Glacite. ${nucleus_runs} Nucleus Runs completed.`
-            );
+            const nucleusRuns = data.profile?.leveling?.completions?.NUCLEUS_RUNS ?? 0;
+            const header = buildHeartTreeHeader(username, tree, [
+                `§7Nucleus Runs: §a${nucleusRuns.toLocaleString('en-US')}`
+            ]);
+
+            const renderedItem = await renderHeartTree(tree, header);
+            const upload = await uploadImage(renderedItem);
+
+            const tierText = tree.xpForNext === null ? `${tree.tier} (MAX)` : `${tree.tier}/${tree.maxTier}`;
+            const summary = `${username}'s HOTM: Tier ${tierText} | COTM ${tree.core.level}/${tree.core.maxLevel} | ${shortCurrencies(tree)} | ${nucleusRuns} Nucleus Runs`;
+
+            if (!config.minecraft.commands.integrate_images) {
+                this.send(`/${channel} ${summary}. Full response in Discord.`);
+                this.sendDiscordFollowup(channel, upload.data.link, [renderedItem]);
+                return;
+            }
+
+            this.send(`/${channel} ${username}'s Heart of the Mountain: ${upload.data.link}`);
         } catch (error) {
             Logger.warnMessage(error);
-            this.send(`/${channel} [ERROR] ${error}`);
+            this.send(`/${channel} [ERROR] ${error?.message ?? error}`);
         }
     }
 }

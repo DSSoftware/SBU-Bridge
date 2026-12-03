@@ -28,7 +28,7 @@ class SkillsCommand extends minecraftCommand {
 
             const data = await getLatestProfile(uuid);
 
-            username = formatUsername(username, data.profileData.cute_name);
+            username = formatUsername(username, data.profileData?.game_mode);
 
             const profile = getSkills(data.profile);
 
@@ -37,10 +37,11 @@ class SkillsCommand extends minecraftCommand {
 
             const skillsFormatted = Object.keys(profile)
                 .map((skill) => {
-                    const level = Math.floor(profile[skill].levelWithProgress ?? 0);
+                    const levelWithProgress = profile[skill].levelWithProgress ?? 0;
+                    const level = Math.floor(levelWithProgress);
 
                     if (skill != 'runecrafting' && skill != 'social') {
-                        sa_points += level;
+                        sa_points += levelWithProgress;
                         sa_skills++;
                     }
 
@@ -57,7 +58,7 @@ class SkillsCommand extends minecraftCommand {
 
             this.send(`/${channel} ${username}'s Skill Average: ${skillAverage ?? 0} (${skillsFormatted})`);
         } catch (error) {
-            this.send(`/${channel} [ERROR] ${error}}`);
+            this.send(`/${channel} [ERROR] ${error}`);
         }
     }
 }

@@ -39,13 +39,13 @@ class CatacombsCommand extends minecraftCommand {
                 .flatMap((floors) => Object.values(floors || {}))
                 .reduce((total, floor) => total + (floor.completions || 0), 0);
 
-            const level = (dungeons.catacombs.skill.levelWithProgress || 0).toFixed(1);
+            const level = (dungeons.catacombs.skill.levelWithProgress || 0).toFixed(2);
             const classAvrg = (
                 Object.values(dungeons.classes).reduce(
                     (total, { levelWithProgress = 0 }) => total + levelWithProgress,
                     0
                 ) / Object.keys(dungeons.classes).length
-            ).toFixed(1);
+            ).toFixed(2);
 
             const SRValue = dungeons.secrets_found / completions;
             const SR = isNaN(SRValue) || SRValue === Infinity ? 0 : SRValue.toFixed(2);

@@ -39,7 +39,7 @@ function getValue(rarity, data) {
         case MYTHIC:
             return mythic;
         default:
-            throw new Error('Unknown rarity');
+            return rarity > MYTHIC ? mythic : common;
     }
 }
 
@@ -2484,9 +2484,9 @@ class Montezuma extends Pet {
     get stats() {
         const riftSouls =
             'objectives' in (this.profile ?? {})
-                ? Object.entries(this.profile.objectives).find(
+                ? (Object.entries(this.profile.objectives).find(
                       ([key, value]) => key.startsWith('rift_') && key.endsWith('_soul') && value.status === 'COMPLETE'
-                  )?.length ?? 0
+                  )?.length ?? 0)
                 : 0;
 
         return {
