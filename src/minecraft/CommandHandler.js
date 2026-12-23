@@ -3,6 +3,7 @@ const Logger = require('../Logger.js');
 const config = require('#root/config.js').getConfig();
 const axios = require('axios');
 const fs = require('fs');
+const { splitProfile, runWithProfile } = require('../../API/utils/profileContext.js');
 
 class CommandHandler {
     constructor(minecraft) {
@@ -36,7 +37,13 @@ class CommandHandler {
             }
 
             Logger.minecraftMessage(`${player} - [${command.name}] ${message}`);
-            command.onCommand(player, message, command_channel);
+            if (command.handlesProfile) {
+                command.onCommand(player, message, command_channel);
+                return;
+            }
+
+            const split = splitProfile(message);
+            runWithProfile(split.profile, () => command.onCommand(player, split.message, command_channel));
         } else if (message.startsWith('-') && message.startsWith('- ') === false) {
             if (config.minecraft.commands.soopy === false || message.at(1) === '-') {
                 return;

@@ -7,6 +7,7 @@ class topCommand extends minecraftCommand {
     constructor(minecraft) {
         super(minecraft);
 
+        this.handlesProfile = true;
         this.name = 'fweight';
         this.aliases = ['fw', 'farmingweight'];
         this.description = 'Sends your farming weight.';

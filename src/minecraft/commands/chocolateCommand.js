@@ -1,6 +1,7 @@
 const minecraftCommand = require('../../contracts/minecraftCommand.js');
 const { getUUID } = require('../../contracts/API/PlayerDBAPI.js');
 const axios = require('axios');
+const { getRequestedProfile } = require('../../../API/utils/profileContext.js');
 const config = require('#root/config.js').getConfig();
 const rabbits_handler = require('../../../API/constants/rabbits.js');
 const { formatNumber, formatUsername } = require('../../contracts/helperFunctions.js');
@@ -155,16 +156,20 @@ class chocolateCommand extends minecraftCommand {
                 throw 'Player has no SkyBlock profiles.';
             }
 
+            const requested = getRequestedProfile();
             let selected_profile = null;
 
             for (let profile of player_data?.profiles ?? []) {
-                if (profile?.selected == true) {
+                const matches = requested
+                    ? (profile?.cute_name ?? '').toLowerCase() === requested.toLowerCase()
+                    : profile?.selected == true;
+                if (matches) {
                     selected_profile = profile?.members?.[player_uuid];
                 }
             }
 
             if (selected_profile == null || selected_profile == undefined) {
-                throw 'Player has no selected profile.';
+                throw requested ? `Player has no profile named ${requested}.` : 'Player has no selected profile.';
             }
 
             let easter_stats = selected_profile?.events?.easter;
