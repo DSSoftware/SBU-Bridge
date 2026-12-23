@@ -13,7 +13,7 @@ const MAGICAL_POWER = {
     VERY_SPECIAL: 5
 };
 const CONSUMED_PRISM_POWER = 11;
-const SUFFIXES = ['_TALISMAN', '_RING', '_ARTIFACT', '_RELIC'];
+const SUFFIXES = ['_TALISMAN', '_RING', '_ARTIFACT', '_RELIC', '_HEIRLOOM'];
 
 function higherBySuffix(id) {
     const index = SUFFIXES.findIndex((suffix) => id.endsWith(suffix));
