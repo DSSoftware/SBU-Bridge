@@ -1,13 +1,14 @@
 const minecraftCommand = require('../../contracts/minecraftCommand.js');
 const { getLatestProfile } = require('../../../API/functions/getLatestProfile.js');
+const { getCataXpItems } = require('../../../API/stats/cataXpItems.js');
 const { getElection } = require('../../../API/functions/getElection.js');
 const { formatNumber, formatUsername } = require('../../contracts/helperFunctions.js');
 const xp_tables = require('../../../API/constants/xp_tables.js');
 const Logger = require('#root/src/Logger.js');
 
-const FLOOR_BASE_XP = { m1: 15_000, m2: 20_000, m3: 35_000, m4: 55_000, m5: 70_000, m6: 110_000, m7: 300_000 };
+const FLOOR_BASE_XP = { m1: 15_000, m2: 20_000, m3: 35_000, m4: 55_000, m5: 70_000, m6: 100_000, m7: 300_000 };
 
-const GLOBAL_BOOST = 0.2 + 0.06 + 0.5 + 0.1 + 0.02;
+const MAYOR_BOOST = { Derpy: 1.5, Aura: 1.5 };
 
 const CLASS_PERKS = {
     healer: 'heart_of_gold',
@@ -18,8 +19,14 @@ const CLASS_PERKS = {
 };
 const CLASSES = Object.keys(CLASS_PERKS);
 const MAX_RUNS = 15_000;
+const GRADUATE_SHARD_COSTS = [1, 1, 2, 2, 3, 3, 4, 4, 5, 7];
 
 const CUMULATIVE_XP = xp_tables.catacombs.reduce((acc, xp) => [...acc, (acc.at(-1) ?? 0) + xp], []);
+
+function graduateLevel(shards) {
+    let total = 0;
+    return GRADUATE_SHARD_COSTS.filter((cost) => (total += cost) <= shards).length;
+}
 
 function classLevel(experience) {
     const level = CUMULATIVE_XP.filter((xp) => experience >= xp).length;
@@ -71,14 +78,19 @@ class RunsTillClassAverageCommand extends minecraftCommand {
             }
 
             const election = await getElection().catch(() => null);
-            const mayorBoost = election?.mayor?.name === 'Derpy' ? 0.5 : 0;
+            const mayorBoost = MAYOR_BOOST[election?.mayor?.name] ?? 1;
+            const items = await getCataXpItems(data.profile);
+            const graduateShards = data.profile.attributes?.stacks?.catacombs_graduate ?? 0;
+            const graduateBonus = graduateLevel(graduateShards) * 0.02;
 
             const perks = data.profile?.player_data?.perks ?? {};
             const experience = {};
             const boost = {};
             for (const name of CLASSES) {
                 experience[name] = playerClasses[name]?.experience ?? 0;
-                boost[name] = 1 + GLOBAL_BOOST + mayorBoost + ((perks[CLASS_PERKS[name]] ?? 0) * 2) / 100;
+                const essenceBonus = Math.min(0.1, (perks[CLASS_PERKS[name]] ?? 0) * 0.02);
+                boost[name] =
+                    (1 + 2 * items.hecatombBonus + items.scarfBonus + graduateBonus + essenceBonus) * mayorBoost;
             }
 
             if (classAverage(experience, target) >= target) {
