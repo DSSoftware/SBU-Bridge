@@ -2,8 +2,9 @@ const config = require('#root/config.js').getConfig();
 const { getUUID } = require('../../contracts/API/PlayerDBAPI.js');
 const { hypixelRequest } = require('../../../API/utils/scfAPIHandler.js');
 const { CROP_IDS_MAP } = require('../../../API/constants/garden.js');
+const { getRequestedProfile } = require('../../../API/utils/profileContext.js');
 
-async function resolveGardenContext(targetUsername, profileName = null) {
+async function resolveGardenContext(targetUsername, profileName = getRequestedProfile()) {
     const uuidResponse = await getUUID(targetUsername, true);
     const targetUuid = uuidResponse?.uuid;
 

@@ -9,6 +9,7 @@ class ProfilesCommand extends minecraftCommand {
     constructor(minecraft) {
         super(minecraft);
 
+        this.handlesProfile = true;
         this.name = 'profiles';
         this.aliases = ['profile'];
         this.description = 'Lists a player\'s SkyBlock profiles.';

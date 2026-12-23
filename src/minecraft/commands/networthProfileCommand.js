@@ -34,6 +34,7 @@ class NetWorthProfileCommand extends minecraftCommand {
     constructor(minecraft) {
         super(minecraft);
 
+        this.handlesProfile = true;
         this.name = 'networthprofile';
         this.aliases = ['nwp', 'networthp'];
         this.description = 'Networth of selected profile, or a specific fruit profile.';

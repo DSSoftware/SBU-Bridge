@@ -11,6 +11,7 @@ class ForgeCommand extends minecraftCommand {
     constructor(minecraft) {
         super(minecraft);
 
+        this.handlesProfile = true;
         this.name = 'forge';
         this.aliases = ['forges'];
         this.description = 'Shows active Dwarven Forge processes.';

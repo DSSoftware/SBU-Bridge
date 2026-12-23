@@ -5,18 +5,23 @@ const config = require('#root/config.js').getConfig();
 const axios = require('axios');
 const { getUUID } = require('../../src/contracts/API/PlayerDBAPI.js');
 const { hypixelRequest } = require('../utils/scfAPIHandler.js');
+const { getRequestedProfile, findProfile } = require('../utils/profileContext.js');
 
 const cache = new Map();
 
 async function getLatestProfile(uuid, options = { museum: false, garden: false }) {
+    const requested = options.profile ?? getRequestedProfile();
+
     if (!isUuid(uuid)) {
         uuid = await getUUID(uuid).catch((error) => {
             throw error;
         });
     }
 
-    if (cache.has(uuid)) {
-        const data = cache.get(uuid);
+    const cacheKey = requested ? `${uuid}:${requested.toLowerCase()}` : uuid;
+
+    if (cache.has(cacheKey)) {
+        const data = cache.get(cacheKey);
 
         if (data.last_save + 300000 > Date.now()) {
             if (options.museum && !('museum' in data)) {
@@ -39,9 +44,11 @@ async function getLatestProfile(uuid, options = { museum: false, garden: false }
         throw 'Player has no SkyBlock profiles.';
     }
 
-    const profileDatav2 = profileResv2.profiles.find((a) => a.selected) || null;
+    const profileDatav2 =
+        (requested ? findProfile(profileResv2.profiles, requested) : profileResv2.profiles.find((a) => a.selected)) ||
+        null;
     if (profileDatav2 == null) {
-        throw 'Player does not have selected profile.';
+        throw requested ? `Player has no profile named ${requested}.` : 'Player does not have selected profile.';
     }
 
     const profilev2 = profileDatav2.members[uuid];
@@ -85,7 +92,7 @@ async function getLatestProfile(uuid, options = { museum: false, garden: false }
         ...(options.garden ? await getGarden(profileDatav2.profile_id, uuid) : {})
     };
 
-    cache.set(uuid, output);
+    cache.set(cacheKey, output);
 
     return output;
 }
