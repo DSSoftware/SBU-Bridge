@@ -35,16 +35,16 @@ class GardenCommand extends minecraftCommand {
             const gardenMember = member.garden_player_data ?? {};
 
             const gardenLevel = getGardenLevelFromXP(garden.garden_experience);
-            const copper = gardenMember.copper ?? 0;
+            const brass = gardenMember.copper ?? 0;
             const plotsUnlocked = (garden.unlocked_plots_ids ?? []).length;
             const larvaConsumed = gardenMember.larva_consumed ?? 0;
 
-            const summary = `${displayName}'s Garden (${context.profileData?.cute_name}) | Lvl ${gardenLevel} | Copper ${formatNumber(copper)} | Plots ${plotsUnlocked}/24 | Larva ${formatNumber(larvaConsumed)}`;
+            const summary = `${displayName}'s Garden (${context.profileData?.cute_name}) | Lvl ${gardenLevel} | Brass ${formatNumber(brass)} | Plots ${plotsUnlocked}/24 | Larva ${formatNumber(larvaConsumed)}`;
 
             const lore = [
                 `§7Profile: §a${context.profileData?.cute_name ?? 'Unknown'}`,
                 `§7Garden Level: §e${gardenLevel}`,
-                `§7Copper: §6${formatNumber(copper)}`,
+                `§7Brass: §6${formatNumber(brass)}`,
                 `§7Plots Unlocked: §b${plotsUnlocked}§7/24`,
                 `§7Larva Consumed: §d${formatNumber(larvaConsumed)}`
             ];

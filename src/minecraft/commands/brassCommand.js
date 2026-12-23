@@ -3,13 +3,13 @@ const { formatNumber, formatUsername } = require('../../contracts/helperFunction
 const { getLatestProfile } = require('../../../API/functions/getLatestProfile.js');
 const Logger = require('#root/src/Logger.js');
 
-class CopperCommand extends minecraftCommand {
+class BrassCommand extends minecraftCommand {
     constructor(minecraft) {
         super(minecraft);
 
-        this.name = 'copper';
-        this.aliases = [];
-        this.description = 'Shows the Copper of a User.';
+        this.name = 'brass';
+        this.aliases = ['copper'];
+        this.description = 'Shows the Brass of a User.';
         this.options = [
             {
                 name: 'username',
@@ -27,10 +27,10 @@ class CopperCommand extends minecraftCommand {
             console.log(data.garden);
             username = formatUsername(username, data.profileData?.game_mode);
 
-            let copper = data?.v2?.profile?.garden_player_data.copper;
+            let brass = data?.v2?.profile?.garden_player_data.copper;
 
             this.send(
-                `/${channel} ${username} has ${copper} Copper!`
+                `/${channel} ${username} has ${brass} Brass!`
             );
         } catch (error) {
             Logger.warnMessage(error);
@@ -40,4 +40,4 @@ class CopperCommand extends minecraftCommand {
     }
 }
 
-module.exports = CopperCommand;
+module.exports = BrassCommand;

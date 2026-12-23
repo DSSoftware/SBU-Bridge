@@ -18,8 +18,8 @@ class MayorCommand extends minecraftCommand {
         try {
             const { mayor, current } = await getElection();
 
-            const perks = mayor.perks.map((perk) => perk.name).join(', ');
-            const minister = mayor.minister ? ` | Minister: ${mayor.minister.name} (${mayor.minister.perk?.name})` : '';
+            const perks = mayor.perks.map((perk) => perk.name.replace(/ezpz/gi, 'E_ZPZ')).join(', ');
+            const minister = mayor.minister ? ` | Minister: ${mayor.minister.name} (${mayor.minister.perk?.name?.replace(/ezpz/gi, 'E_ZPZ')})` : '';
 
             this.send(`/${channel} Mayor: ${mayor.name} (${perks})${minister}`);
 
